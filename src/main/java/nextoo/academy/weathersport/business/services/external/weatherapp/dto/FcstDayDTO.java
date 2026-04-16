@@ -2,7 +2,7 @@ package nextoo.academy.weathersport.business.services.external.weatherapp.dto;
 
 import java.util.Map;
 
-public record fcstDayDTO(String date,
+public record FcstDayDTO(String date,
                          String day_short,
                          String day_long,
                          Integer tmin,

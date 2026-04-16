@@ -7,5 +7,5 @@ public record CityInfoDTO(String name,
                           String latitude,
                           String longitude,
                           String elevation,
-                          LocalTime sunrise,
-                          LocalTime sunset) {}
+                          String sunrise,
+                          String sunset) {}
