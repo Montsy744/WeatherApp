@@ -1,6 +1,5 @@
-package nextoo.academy.weathersport.business.services.external.weatherapp.dto;
+package nextoo.academy.weathersport.business.rest.previsionmeteo.dto;
 
-import java.time.LocalDate;
 import java.time.LocalTime;
 
 public record CurrentConditionDTO(String date,

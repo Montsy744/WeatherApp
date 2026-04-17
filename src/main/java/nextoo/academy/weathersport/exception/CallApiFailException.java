@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.error;
+package nextoo.academy.weathersport.exception;
 
 public class CallApiFailException extends RuntimeException {
     public CallApiFailException(final String message) {

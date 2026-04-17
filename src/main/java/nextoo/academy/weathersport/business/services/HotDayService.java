@@ -1,12 +1,11 @@
 package nextoo.academy.weathersport.business.services;
 
 import lombok.RequiredArgsConstructor;
-import nextoo.academy.weathersport.business.services.external.weatherapp.WeatherApiService;
-import nextoo.academy.weathersport.business.services.external.weatherapp.dto.CityWeatherDTO;
-import nextoo.academy.weathersport.business.services.mapper.FcstDayDTOMapper;
-import nextoo.academy.weathersport.dto.response.DayInfoDTOResp;
-import nextoo.academy.weathersport.error.FailHotDayException;
-import nextoo.academy.weathersport.utils.constant.ConstantUtils;
+import nextoo.academy.weathersport.business.rest.previsionmeteo.ApiWeatherService;
+import nextoo.academy.weathersport.business.rest.previsionmeteo.dto.CityWeatherDTO;
+import nextoo.academy.weathersport.dto.response.DayInfoResponse;
+import nextoo.academy.weathersport.exception.FailHotDayException;
+import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -16,19 +15,18 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class HotDayService {
 
-    private final WeatherApiService weatherApiService;
-    private final FcstDayDTOMapper fcstDayDTOMapper;
+    private final ApiWeatherService apiService;
 
-    public DayInfoDTOResp getMustHotDay(final String cityName) {
-        final CityWeatherDTO cityWeatherDTO = weatherApiService.getCityWeatherAPI(cityName);
-        final Optional<DayInfoDTOResp> optional = cityWeatherDTO.getDays()
+    public DayInfoResponse getMustHotDay(final String cityName) {
+        final CityWeatherDTO cityWeatherDTO = apiService.getApiData(cityName);
+        final Optional<DayInfoResponse> responseMaxTemp = cityWeatherDTO.getDays()
                 .stream()
-                .map(fcstDayDTOMapper::toDTOResp)
-                .max(Comparator.comparing(DayInfoDTOResp::temperature_max)
-                        .thenComparing(DayInfoDTOResp::date));
-        if (optional.isPresent()) {
-            return optional.get();
+                .map(day -> DayInfoResponse.from(day, ConstantUtils.IS_SUNDAY))
+                .max(Comparator.comparing(DayInfoResponse::temperatureMax)
+                        .thenComparing(DayInfoResponse::date));
+        if(responseMaxTemp.isEmpty()) {
+            throw new FailHotDayException(ConstantUtils.ERROR_FAIL_HOT_DAY_EXCEPTION);
         }
-        throw new FailHotDayException(ConstantUtils.ERROR_FAIL_HOT_DAY_EXCEPTION);
+        return responseMaxTemp.get();
     }
 }

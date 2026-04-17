@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.error;
+package nextoo.academy.weathersport.exception;
 
 public class FailHotDayException extends RuntimeException {
     public FailHotDayException(final String message) {

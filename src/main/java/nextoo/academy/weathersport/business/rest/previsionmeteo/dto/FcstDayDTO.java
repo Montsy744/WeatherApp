@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.business.services.external.weatherapp.dto;
+package nextoo.academy.weathersport.business.rest.previsionmeteo.dto;
 
 import java.util.Map;
 

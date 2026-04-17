@@ -1,6 +1,4 @@
-package nextoo.academy.weathersport.business.services.external.weatherapp.dto;
-
-import java.time.LocalTime;
+package nextoo.academy.weathersport.business.rest.previsionmeteo.dto;
 
 public record CityInfoDTO(String name,
                           String country,

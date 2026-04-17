@@ -1,13 +1,13 @@
-package nextoo.academy.weathersport.controller.definition;
+package nextoo.academy.weathersport.controller;
 
-import nextoo.academy.weathersport.dto.response.CityWeatherDTOResp;
+import nextoo.academy.weathersport.dto.response.CityWeatherResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @RequestMapping("/city")
-public interface WeatherByCity {
+public interface WeatherController {
     @GetMapping("/{cityName}")
-    ResponseEntity<CityWeatherDTOResp> getCityInfo(@PathVariable final String cityName);
+    ResponseEntity<CityWeatherResponse> getWeather(@PathVariable final String cityName);
 }
