@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.controller.impl;
 
 import lombok.RequiredArgsConstructor;
-import nextoo.academy.weathersport.business.services.CityWeatherService;
+import nextoo.academy.weathersport.business.services.DailyWeatherToCityService;
 import nextoo.academy.weathersport.controller.definition.WeatherByCity;
 import nextoo.academy.weathersport.dto.response.CityWeatherDTOResp;
 import org.springframework.http.ResponseEntity;
@@ -14,9 +14,9 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class WeatherByCityImpl implements WeatherByCity {
 
-    private final CityWeatherService cityWeatherService;
+    private final DailyWeatherToCityService dailyWeatherToCityService;
 
-    public ResponseEntity<CityWeatherDTOResp> getCityInfo(@PathVariable String cityName) {
-        return ResponseEntity.of(Optional.ofNullable(cityWeatherService.getCityWeatherBO(cityName)));
+    public ResponseEntity<CityWeatherDTOResp> getCityInfo(@PathVariable final String cityName) {
+        return ResponseEntity.of(Optional.ofNullable(dailyWeatherToCityService.getCityWeatherBO(cityName)));
     }
 }

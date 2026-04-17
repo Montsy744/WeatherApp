@@ -9,5 +9,5 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/city")
 public interface WeatherByCity {
     @GetMapping("/{cityName}")
-    ResponseEntity<CityWeatherDTOResp> getCityInfo(@PathVariable String cityName);
+    ResponseEntity<CityWeatherDTOResp> getCityInfo(@PathVariable final String cityName);
 }

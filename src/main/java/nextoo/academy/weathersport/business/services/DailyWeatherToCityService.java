@@ -1,7 +1,6 @@
 package nextoo.academy.weathersport.business.services;
 
 import lombok.RequiredArgsConstructor;
-import nextoo.academy.weathersport.business.services.external.weatherapp.dto.FcstDayDTO;
 import nextoo.academy.weathersport.dto.response.CityInfoDTOResp;
 import nextoo.academy.weathersport.dto.response.CityWeatherDTOResp;
 import nextoo.academy.weathersport.dto.response.DayInfoDTOResp;
@@ -18,7 +17,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class CityWeatherService {
+public class DailyWeatherToCityService {
 
     private final WeatherApiService weatherApiService;
     private final CityInfoDtoMapper cityInfoDtoMapper;
