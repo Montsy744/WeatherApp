@@ -1,5 +1,7 @@
 package nextoo.academy.weathersport.business.rest.previsionmeteo;
 
+import lombok.RequiredArgsConstructor;
+import nextoo.academy.weathersport.business.rest.previsionmeteo.client.WeatherClient;
 import nextoo.academy.weathersport.business.rest.previsionmeteo.dto.CityWeatherDTO;
 import nextoo.academy.weathersport.exception.CallApiFailException;
 import org.springframework.beans.factory.annotation.Value;
@@ -8,27 +10,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Service
+@RequiredArgsConstructor
 public class ApiWeatherService {
 
-    @Value("${api.previsionMeteo.root.url}")
-    private String api_path;
+    private final WeatherClient weatherClient;
 
-    public CityWeatherDTO getApiData(final String cityName)  {
+    public CityWeatherDTO getApiData(final String cityName) {
         try {
-            WebClient client = WebClient.create(api_path);
-
-            return client.get()
-                    .uri(uriBuilder -> uriBuilder.pathSegment(cityName.toLowerCase()).build())
-                    .retrieve()
-                    .onStatus(HttpStatusCode::isError, response ->
-                            response.bodyToMono(String.class)
-                                    .map(body -> new CallApiFailException("API error: " + body))
-                    )
-                    .bodyToMono(CityWeatherDTO.class)
-                    .block();
+            return weatherClient.getCityWeather(cityName.toLowerCase());
         } catch (final Exception e) {
             throw new CallApiFailException(e.getMessage());
         }
-
     }
 }
