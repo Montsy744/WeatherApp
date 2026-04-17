@@ -30,10 +30,10 @@ public class CityWeatherService {
     }
 
     private CityInfoDTOResp getCityInfoBO(final CityWeatherDTO cityWeatherDto) {
-        return cityInfoDtoMapper.toBo(cityWeatherDto.city_info());
+        return cityInfoDtoMapper.toDTOResp(cityWeatherDto.city_info());
     }
 
     private List<DayInfoDTOResp> getDayInfoBO(final CityWeatherDTO cityWeatherDto) {
-        return cityWeatherDto.getDays().stream().map(fcstDayDTOMapper::toBo).toList();
+        return cityWeatherDto.getDays().stream().map(fcstDayDTOMapper::toDTOResp).toList();
     }
 }

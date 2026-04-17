@@ -9,10 +9,16 @@ import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
-@Mapper(componentModel = "spring")
+@Mapper(
+        componentModel = "spring",
+        uses = HourlyDataDTOMapper.class
+)
 public interface FcstDayDTOMapper {
+
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     @Mapping(source = "day_long", target = "day")
     @Mapping(source = "date", target = "date", qualifiedByName = "stringToLocalDate")
@@ -20,12 +26,11 @@ public interface FcstDayDTOMapper {
     @Mapping(source = "tmax", target = "temperatureMax")
     @Mapping(source = "condition", target = "condition")
     @Mapping(source = "hourly_data", target = "allHour")
-    DayInfoDTOResp toBo(final FcstDayDTO fcstDayDTO);
+    DayInfoDTOResp toDTOResp(final FcstDayDTO fcstDayDTO);
 
     @Named("stringToLocalDate")
     default LocalDate stringToLocalDate(final String string) {
-        return LocalDate.parse(string.replace(".", "-"));
+        return LocalDate.parse(string, formatter);
     }
 
-    Map<String, HourInfoDTOResp> mapHourlyData(final Map<String, HourlyDataDTO> hourlyData);
 }

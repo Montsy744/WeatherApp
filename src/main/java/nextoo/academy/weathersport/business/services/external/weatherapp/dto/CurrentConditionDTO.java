@@ -3,7 +3,7 @@ package nextoo.academy.weathersport.business.services.external.weatherapp.dto;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public record CurrentConditionDTO(LocalDate date,
+public record CurrentConditionDTO(String date,
                                   LocalTime hour,
                                   Integer tmp,
                                   Integer wnd_spd,

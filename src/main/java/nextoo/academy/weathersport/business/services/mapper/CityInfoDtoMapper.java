@@ -13,7 +13,7 @@ public interface CityInfoDtoMapper {
 
     @Mapping(source = "sunrise", target = "sunrise", qualifiedByName = "stringToLocaleTime")
     @Mapping(source = "sunset", target = "sunset", qualifiedByName = "stringToLocaleTime")
-    CityInfoDTOResp toBo(final CityInfoDTO cityInfoDTO);
+    CityInfoDTOResp toDTOResp(final CityInfoDTO cityInfoDTO);
 
     @Named("stringToLocaleTime")
     default LocalTime stringToLocale(final String string) {
