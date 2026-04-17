@@ -1,34 +1,35 @@
 package nextoo.academy.weathersport.business.services.external.weatherapp;
 
-import nextoo.academy.weathersport.business.services.external.weatherapp.dto.CityInfoDTO;
-import nextoo.academy.weathersport.business.services.external.weatherapp.dto.CityWeatherDto;
+import nextoo.academy.weathersport.business.services.external.weatherapp.dto.CityWeatherDTO;
 import nextoo.academy.weathersport.error.CallApiFailException;
-import nextoo.academy.weathersport.utils.ConstantUtil;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import tools.jackson.databind.ObjectMapper;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+import org.springframework.web.reactive.function.client.WebClient;
 
 @Service
 public class WeatherApiService {
 
-    public CityWeatherDto getCityWeather(final String cityName)  {
-        try {
-            final HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(ConstantUtil.API_PATH + cityName))
-                    .method(ConstantUtil.METHODE_GET, HttpRequest.BodyPublishers.noBody())
-                    .build();
-            final HttpResponse<InputStream> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofInputStream());
+    @Value("${api.previsionMeteo.root.url}")
+    private String api_path;
 
-            final ObjectMapper mapper = new ObjectMapper();
-            return mapper.readValue(response.body(), CityWeatherDto.class);
-        } catch (final IOException | InterruptedException e) {
-            throw new CallApiFailException("L'appel a l'api prévision météo n'as pas réussi à abouttir");
+    public CityWeatherDTO getCityWeatherAPI(final String cityName)  {
+        try {
+            WebClient client = WebClient.create(api_path);
+
+            return client.get()
+                    .uri(uriBuilder -> uriBuilder.pathSegment(cityName.toLowerCase()).build())
+                    .retrieve()
+                    .onStatus(status -> status.isError(), response ->
+                            response.bodyToMono(String.class)
+                                    .map(body -> new CallApiFailException("API error: " + body))
+                    )
+                    .bodyToMono(CityWeatherDTO.class)
+                    .block();
+        } catch (Exception e) {
+            throw new CallApiFailException(e.getMessage());
         }
+
+
+
     }
 }

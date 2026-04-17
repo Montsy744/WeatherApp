@@ -1,6 +1,6 @@
-package nextoo.academy.weathersport.business.services.bo;
+package nextoo.academy.weathersport.dto.response;
 
-public record HourInfoBo(
+public record HourInfoDTOResp(
         String condition,
         Integer temperature,
         Integer windSpeed) {

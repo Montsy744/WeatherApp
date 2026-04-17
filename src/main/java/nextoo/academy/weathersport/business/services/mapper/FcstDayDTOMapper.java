@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.business.services.mapper;
 
-import nextoo.academy.weathersport.business.services.bo.DayInfoBO;
-import nextoo.academy.weathersport.business.services.bo.HourInfoBo;
+import nextoo.academy.weathersport.dto.response.DayInfoDTOResp;
+import nextoo.academy.weathersport.dto.response.HourInfoDTOResp;
 import nextoo.academy.weathersport.business.services.external.weatherapp.dto.FcstDayDTO;
 import nextoo.academy.weathersport.business.services.external.weatherapp.dto.HourlyDataDTO;
 import org.mapstruct.Mapper;
@@ -20,12 +20,12 @@ public interface FcstDayDTOMapper {
     @Mapping(source = "tmax", target = "temperatureMax")
     @Mapping(source = "condition", target = "condition")
     @Mapping(source = "hourly_data", target = "allHour")
-    DayInfoBO toBo(final FcstDayDTO fcstDayDTO);
+    DayInfoDTOResp toBo(final FcstDayDTO fcstDayDTO);
 
     @Named("stringToLocalDate")
     default LocalDate stringToLocalDate(final String string) {
         return LocalDate.parse(string.replace(".", "-"));
     }
 
-    Map<String, HourInfoBo> mapHourlyData(final Map<String, HourlyDataDTO> hourlyData);
+    Map<String, HourInfoDTOResp> mapHourlyData(final Map<String, HourlyDataDTO> hourlyData);
 }
