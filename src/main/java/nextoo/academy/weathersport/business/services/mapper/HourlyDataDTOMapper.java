@@ -10,6 +10,6 @@ public interface HourlyDataDTOMapper {
 
     @Mapping(source = "CONDITION", target = "condition")
     @Mapping(source = "TMP2m", target = "temperature")
-    @Mapping(source = "WNDSPD10m", target = "windSpeed")
+    @Mapping(source = "WNDSPD10m", target = "wind_speed")
     HourInfoDTOResp toDTOResp(final HourlyDataDTO hourlyDataDTO);
 }

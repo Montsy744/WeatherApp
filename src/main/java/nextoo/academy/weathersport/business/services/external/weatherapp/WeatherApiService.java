@@ -25,7 +25,7 @@ public class WeatherApiService {
                     )
                     .bodyToMono(CityWeatherDTO.class)
                     .block();
-        } catch (Exception e) {
+        } catch (final Exception e) {
             throw new CallApiFailException(e.getMessage());
         }
 

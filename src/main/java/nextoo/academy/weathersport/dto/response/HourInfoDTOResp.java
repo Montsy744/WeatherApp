@@ -3,5 +3,5 @@ package nextoo.academy.weathersport.dto.response;
 public record HourInfoDTOResp(
         String condition,
         Integer temperature,
-        Integer windSpeed) {
+        Integer wind_speed) {
 }

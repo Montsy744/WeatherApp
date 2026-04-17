@@ -6,8 +6,8 @@ import java.util.Map;
 public record DayInfoDTOResp(
         String day,
         LocalDate date,
-        Integer temperatureMin,
-        Integer temperatureMax,
+        Integer temperature_min,
+        Integer temperature_max,
         String condition,
         Map<String, HourInfoDTOResp> allHour
 ) {}

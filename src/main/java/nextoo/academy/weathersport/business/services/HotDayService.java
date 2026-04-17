@@ -6,6 +6,7 @@ import nextoo.academy.weathersport.business.services.external.weatherapp.dto.Cit
 import nextoo.academy.weathersport.business.services.mapper.FcstDayDTOMapper;
 import nextoo.academy.weathersport.dto.response.DayInfoDTOResp;
 import nextoo.academy.weathersport.error.FailHotDayException;
+import nextoo.academy.weathersport.utils.constant.ConstantUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -20,14 +21,14 @@ public class HotDayService {
 
     public DayInfoDTOResp getMustHotDay(final String cityName) {
         final CityWeatherDTO cityWeatherDTO = weatherApiService.getCityWeatherAPI(cityName);
-        Optional<DayInfoDTOResp> optional = cityWeatherDTO.getDays()
+        final Optional<DayInfoDTOResp> optional = cityWeatherDTO.getDays()
                 .stream()
                 .map(fcstDayDTOMapper::toDTOResp)
-                .max(Comparator.comparing(DayInfoDTOResp::temperatureMax)
+                .max(Comparator.comparing(DayInfoDTOResp::temperature_max)
                         .thenComparing(DayInfoDTOResp::date));
         if (optional.isPresent()) {
             return optional.get();
         }
-        throw new FailHotDayException("City weather not found");
+        throw new FailHotDayException(ConstantUtils.ERROR_FAIL_HOT_DAY_EXCEPTION);
     }
 }

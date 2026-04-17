@@ -22,8 +22,8 @@ public interface FcstDayDTOMapper {
 
     @Mapping(source = "day_long", target = "day")
     @Mapping(source = "date", target = "date", qualifiedByName = "stringToLocalDate")
-    @Mapping(source = "tmin", target = "temperatureMin")
-    @Mapping(source = "tmax", target = "temperatureMax")
+    @Mapping(source = "tmin", target = "temperature_min")
+    @Mapping(source = "tmax", target = "temperature_max")
     @Mapping(source = "condition", target = "condition")
     @Mapping(source = "hourly_data", target = "allHour")
     DayInfoDTOResp toDTOResp(final FcstDayDTO fcstDayDTO);
