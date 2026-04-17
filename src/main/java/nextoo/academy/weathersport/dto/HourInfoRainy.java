@@ -9,7 +9,8 @@ public record HourInfoRainy(
         String condition,
         Integer temperature,
         Integer windSpeed,
-        Double precipitation
+        Double precipitation,
+        Integer humidity
 ) implements HourInfo {
     public static HourInfoRainy from(final HourlyDataDTO item) {
         return HourInfoRainy.builder()
@@ -17,6 +18,7 @@ public record HourInfoRainy(
                 .temperature(item.TMP2m())
                 .windSpeed(item.WNDSPD10m())
                 .precipitation(item.APCPsfc())
+                .humidity(item.RH2m())
                 .build();
     }
 }

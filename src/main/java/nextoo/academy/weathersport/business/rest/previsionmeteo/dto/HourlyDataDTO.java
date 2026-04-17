@@ -21,4 +21,5 @@ public record HourlyDataDTO(String ICON,
                             Integer HGT0C,
                             Integer KINDEX,
                             String CAPE180_0,
-                            String CIN180_0) {}
+                            String CIN180_0
+) {}
