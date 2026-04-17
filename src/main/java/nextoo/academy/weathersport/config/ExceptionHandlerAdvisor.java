@@ -17,7 +17,7 @@ public class ExceptionHandlerAdvisor {
     @ExceptionHandler({Exception.class})
     public ResponseEntity<Object> handleGlobalException(Exception ex, WebRequest request){
         log.error(ex.getMessage(), ex);
-        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @ExceptionHandler({CallApiFailException.class})

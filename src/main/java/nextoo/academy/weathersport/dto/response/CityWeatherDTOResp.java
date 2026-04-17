@@ -1,8 +1,8 @@
 package nextoo.academy.weathersport.dto.response;
 
-import java.util.List;
+import java.util.Map;
 
 public record CityWeatherDTOResp(
         CityInfoDTOResp cityInfoDTOResp,
-        List<DayInfoDTOResp> days
+        Map<String, DayInfoDTOResp> days
 ) {}

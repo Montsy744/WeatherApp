@@ -27,7 +27,6 @@ public interface FcstDayDTOMapper {
     @Mapping(source = "condition", target = "condition")
     @Mapping(source = "hourly_data", target = "allHour")
     DayInfoDTOResp toDTOResp(final FcstDayDTO fcstDayDTO);
-
     @Named("stringToLocalDate")
     default LocalDate stringToLocalDate(final String string) {
         return LocalDate.parse(string, formatter);
