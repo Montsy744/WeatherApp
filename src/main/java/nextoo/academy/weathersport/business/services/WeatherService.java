@@ -28,6 +28,14 @@ public class WeatherService {
         );
     }
 
+    public CityWeatherResponse getWeatherResponse(final String cityName, final Integer daysCount) {
+        final CityWeatherDTO cityWeatherDto = apiWeatherService.getApiData(cityName);
+        return new CityWeatherResponse(
+                getCityInfo(cityWeatherDto),
+                getDaysInfo(cityWeatherDto, daysCount)
+        );
+    }
+
     private CityInfo getCityInfo(final CityWeatherDTO cityWeatherDto) {
         return CityInfo.from(cityWeatherDto.city_info());
     }
@@ -38,6 +46,21 @@ public class WeatherService {
                 .stream()
                 .map(day -> DayInfoResponse.from(day, ConstantUtils.IS_SUNDAY))
                 .sorted(Comparator.comparing(DayInfoResponse::date))
+                .collect(Collectors.toMap(
+                        DayInfoResponse::day,
+                        d -> d,
+                        (a, b) -> a,
+                        LinkedHashMap::new
+                ));
+    }
+
+    private Map<String, DayInfoResponse> getDaysInfo(final CityWeatherDTO cityWeatherDto, final Integer daysCount) {
+        return cityWeatherDto
+                .getDays()
+                .stream()
+                .map(day -> DayInfoResponse.from(day, ConstantUtils.IS_SUNDAY))
+                .sorted(Comparator.comparing(DayInfoResponse::date))
+                .limit(daysCount)
                 .collect(Collectors.toMap(
                         DayInfoResponse::day,
                         d -> d,

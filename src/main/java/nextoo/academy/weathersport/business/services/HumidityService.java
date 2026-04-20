@@ -12,7 +12,6 @@ import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
-import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.stream.Collectors;
 
@@ -57,14 +56,14 @@ public class HumidityService {
     }
 
     private DayInfoResponse getDriedDay(final CityWeatherDTO apiResponse) {
-        FcstDayDTO max = apiResponse.fcst_day_0();
-        Optional<FcstDayDTO> driedDay = apiResponse.getDays()
+        final FcstDayDTO[] min = {apiResponse.fcst_day_0()};
+        apiResponse.getDays()
                 .forEach(day -> {
-                    if (getAvg(day) > getAvg(max)) {
-                        max = day;
+                    if (getAvg(day) < getAvg(min[0])) {
+                        min[0] = day;
                     }
-                })
-                .toList();
+                });
+        return DayInfoResponse.from(min[0], ConstantUtils.IS_RAINY);
     }
 
 

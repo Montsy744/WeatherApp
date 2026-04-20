@@ -5,6 +5,9 @@ import java.time.format.DateTimeFormatter;
 public class ConstantUtils {
     public final static String ERROR_FAIL_HOT_DAY_EXCEPTION = "Erreur : La ville éyant la température la plus chaude n'a pas été trouvée";
     public final static String ERROR_FAIL_AVG = "Erreur : La moyenne d'humidité n'as pas pu être calculer";
+    public final static String ERROR_CITY_NAME_LONGUER = "le nom de la ville ne peut pas être plus long que 50 charactères";
+    public final static String ERROR_CITY_NAME_EMPTY = "le nom de la ville ne peut pas être vide";
+    public final static String ERROR_HOW_MUCH_DAYS_NOT_INT = "Le nombre de jours doit être donné sous la forme de chiffre";
     public final static DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     public final static boolean IS_RAINY = true;
     public final static boolean IS_SUNDAY = false;
