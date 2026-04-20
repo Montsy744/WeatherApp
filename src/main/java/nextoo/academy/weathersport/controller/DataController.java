@@ -1,0 +1,14 @@
+package nextoo.academy.weathersport.controller;
+
+import nextoo.academy.weathersport.config.Data;
+import nextoo.academy.weathersport.dto.request.DataRequest;
+import nextoo.academy.weathersport.dto.response.DataResponse;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@RequestMapping("/data")
+public interface DataController {
+    @PostMapping
+    DataResponse postData(@RequestBody DataRequest data);
+}
