@@ -22,4 +22,11 @@ public class DataService {
     public boolean deleteData() {
         return data.delete();
     }
+
+    public DataResponse updateData(final DataRequest dataRequest) {
+        data.setCityName(dataRequest.cityName());
+        data.setHowMuchDays(dataRequest.numberDays());
+
+        return new DataResponse(dataRequest.cityName(), dataRequest.numberDays());
+    }
 }
