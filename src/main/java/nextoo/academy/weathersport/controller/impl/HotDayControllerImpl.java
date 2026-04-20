@@ -19,4 +19,9 @@ public class HotDayControllerImpl implements HotDayController {
     public ResponseEntity<DayInfoResponse> getMustHotDay(final String cityName) {
         return ResponseEntity.of(Optional.ofNullable(hotDayService.getMustHotDay(cityName)));
     }
+
+    @Override
+    public ResponseEntity<DayInfoResponse> getMustHotDay() {
+        return ResponseEntity.of(Optional.ofNullable(hotDayService.getMustHotDay()));
+    }
 }

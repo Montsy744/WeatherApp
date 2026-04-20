@@ -19,18 +19,18 @@ public class Data {
         return INSTANCE;
     }
 
-    public Optional<String> getCityName() {
+    public String getCityName() {
         if (cityName.isEmpty()) {
             throw new DataEmptyException(ConstantUtils.ERROR_GET_CITY_NAME_EMPTY);
         }
-        return cityName;
+        return cityName.get();
     }
 
-    public Optional<Integer> getHowMuchDays() {
+    public Integer getHowMuchDays() {
         if(howMuchDays.isEmpty()) {
             throw new DataEmptyException(ConstantUtils.ERROR_GET_HOW_MUCH_DAYS_EMPTY);
         }
-        return howMuchDays;
+        return howMuchDays.get();
     }
 
     public void setCityName(final String cityName) {

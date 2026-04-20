@@ -11,4 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public interface RainyDayController {
     @GetMapping("/{cityName}")
     ResponseEntity<CityWeatherResponse> getRainyDay(@PathVariable String cityName);
+    @GetMapping("")
+    ResponseEntity<CityWeatherResponse> getRainyDay();
 }

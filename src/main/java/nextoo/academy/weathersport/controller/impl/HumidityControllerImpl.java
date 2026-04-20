@@ -19,4 +19,9 @@ public class HumidityControllerImpl implements HumidityController {
     public ResponseEntity<HumidityResponse> getHumidityInfo(final String cityName) {
         return ResponseEntity.of(Optional.ofNullable(service.getHumidityStat(cityName)));
     }
+
+    @Override
+    public ResponseEntity<HumidityResponse> getHumidityInfo() {
+        return ResponseEntity.of(Optional.ofNullable(service.getHumidityStat()));
+    }
 }

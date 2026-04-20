@@ -19,4 +19,9 @@ public class RainyDayControllerImpl implements RainyDayController {
     public ResponseEntity<CityWeatherResponse> getRainyDay(String cityName) {
         return ResponseEntity.of(Optional.ofNullable(service.getRainyDays(cityName)));
     }
+
+    @Override
+    public ResponseEntity<CityWeatherResponse> getRainyDay() {
+        return ResponseEntity.of(Optional.ofNullable(service.getRainyDays()));
+    }
 }

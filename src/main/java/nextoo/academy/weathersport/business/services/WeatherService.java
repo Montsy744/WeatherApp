@@ -31,10 +31,10 @@ public class WeatherService {
     }
 
     public CityWeatherResponse getWeatherResponse() {
-        final CityWeatherDTO cityWeatherDto = apiWeatherService.getApiData(data.getCityName().get());
+        final CityWeatherDTO cityWeatherDto = apiWeatherService.getApiData(data.getCityName());
         return new CityWeatherResponse(
                 getCityInfo(cityWeatherDto),
-                getDaysInfo(cityWeatherDto, data.getHowMuchDays().get())
+                getDaysInfo(cityWeatherDto, data.getHowMuchDays())
         );
     }
 

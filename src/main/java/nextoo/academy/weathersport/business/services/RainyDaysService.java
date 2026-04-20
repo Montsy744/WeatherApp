@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.business.rest.previsionmeteo.ApiWeatherService;
 import nextoo.academy.weathersport.business.rest.previsionmeteo.dto.CityWeatherDTO;
 
+import nextoo.academy.weathersport.config.Data;
 import nextoo.academy.weathersport.dto.CityInfo;
 import nextoo.academy.weathersport.dto.HourInfoRainy;
 import nextoo.academy.weathersport.dto.definition.HourInfo;
@@ -19,10 +20,19 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class RainyDaysService {
     private final ApiWeatherService weatherApiService;
+    private final Data data;
 
 
     public CityWeatherResponse getRainyDays(final String cityName) {
         final CityWeatherDTO cityWeatherDTO = weatherApiService.getApiData(cityName);
+        return new CityWeatherResponse(
+                getCityInfo(cityWeatherDTO),
+                getDayRainyInfo(cityWeatherDTO)
+        );
+    }
+
+    public CityWeatherResponse getRainyDays() {
+        final CityWeatherDTO cityWeatherDTO = weatherApiService.getApiData(data.getCityName());
         return new CityWeatherResponse(
                 getCityInfo(cityWeatherDTO),
                 getDayRainyInfo(cityWeatherDTO)
