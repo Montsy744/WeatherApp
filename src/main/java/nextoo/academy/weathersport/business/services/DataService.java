@@ -18,4 +18,8 @@ public class DataService {
 
         return new DataResponse(dataRequest.cityName(), Integer.parseInt(dataRequest.numberDays()));
     }
+
+    public boolean deleteData() {
+        return data.delete();
+    }
 }

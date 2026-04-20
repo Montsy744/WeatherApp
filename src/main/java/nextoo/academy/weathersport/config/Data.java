@@ -49,4 +49,11 @@ public class Data {
             throw  new NotIntegerException(ConstantUtils.ERROR_HOW_MUCH_DAYS_NOT_INT);
         }
     }
+
+    public boolean delete() {
+        cityName = Optional.empty();
+        howMuchDays  = Optional.empty();
+
+        return true;
+    }
 }
