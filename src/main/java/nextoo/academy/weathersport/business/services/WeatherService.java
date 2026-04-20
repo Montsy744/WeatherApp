@@ -1,11 +1,12 @@
 package nextoo.academy.weathersport.business.services;
 
 import lombok.RequiredArgsConstructor;
+import nextoo.academy.weathersport.business.rest.previsionmeteo.ApiWeatherService;
+import nextoo.academy.weathersport.business.rest.previsionmeteo.dto.CityWeatherDTO;
+import nextoo.academy.weathersport.config.Data;
 import nextoo.academy.weathersport.dto.CityInfo;
 import nextoo.academy.weathersport.dto.response.CityWeatherResponse;
 import nextoo.academy.weathersport.dto.response.DayInfoResponse;
-import nextoo.academy.weathersport.business.rest.previsionmeteo.ApiWeatherService;
-import nextoo.academy.weathersport.business.rest.previsionmeteo.dto.CityWeatherDTO;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 public class WeatherService {
 
     private final ApiWeatherService apiWeatherService;
+    private final Data data;
 
     public CityWeatherResponse getWeatherResponse(final String cityName) {
         final CityWeatherDTO cityWeatherDto = apiWeatherService.getApiData(cityName);
@@ -28,11 +30,11 @@ public class WeatherService {
         );
     }
 
-    public CityWeatherResponse getWeatherResponse(final String cityName, final Integer daysCount) {
-        final CityWeatherDTO cityWeatherDto = apiWeatherService.getApiData(cityName);
+    public CityWeatherResponse getWeatherResponse() {
+        final CityWeatherDTO cityWeatherDto = apiWeatherService.getApiData(data.getCityName().get());
         return new CityWeatherResponse(
                 getCityInfo(cityWeatherDto),
-                getDaysInfo(cityWeatherDto, daysCount)
+                getDaysInfo(cityWeatherDto, data.getHowMuchDays().get())
         );
     }
 

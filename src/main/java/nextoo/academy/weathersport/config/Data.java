@@ -1,6 +1,7 @@
 package nextoo.academy.weathersport.config;
 
 import nextoo.academy.weathersport.exception.CityNameDataException;
+import nextoo.academy.weathersport.exception.DataEmptyException;
 import nextoo.academy.weathersport.exception.NotIntegerException;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 
@@ -19,10 +20,16 @@ public class Data {
     }
 
     public Optional<String> getCityName() {
+        if (cityName.isEmpty()) {
+            throw new DataEmptyException(ConstantUtils.ERROR_GET_CITY_NAME_EMPTY);
+        }
         return cityName;
     }
 
     public Optional<Integer> getHowMuchDays() {
+        if(howMuchDays.isEmpty()) {
+            throw new DataEmptyException(ConstantUtils.ERROR_GET_HOW_MUCH_DAYS_EMPTY);
+        }
         return howMuchDays;
     }
 
