@@ -1,17 +1,17 @@
 package nextoo.academy.weathersport.config;
 
-import nextoo.academy.weathersport.exception.CityNameDataException;
-import nextoo.academy.weathersport.exception.DataEmptyException;
-import nextoo.academy.weathersport.exception.NotIntegerException;
+import lombok.Setter;
+import nextoo.academy.weathersport.exception.NotFoundException;
+import nextoo.academy.weathersport.exception.ParsingFailException;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 
-import java.util.Optional;
 
 public class Data {
 
     private static final Data INSTANCE = new Data();
-    private Optional<String> cityName = Optional.empty();
-    private Optional<Integer> howMuchDays  = Optional.empty();
+    @Setter
+    private String cityName = null;
+    private Integer howMuchDays  = null;
 
     Data() {}
 
@@ -20,39 +20,26 @@ public class Data {
     }
 
     public String getCityName() {
-        if (cityName.isEmpty()) {
-            throw new DataEmptyException(ConstantUtils.ERROR_GET_CITY_NAME_EMPTY);
+        if (cityName == null) {
+            throw new NotFoundException(ConstantUtils.ERROR_GET_CITY_NAME_EMPTY);
         }
-        return cityName.get();
+        return cityName;
     }
 
     public Integer getHowMuchDays() {
-        if(howMuchDays.isEmpty()) {
-            throw new DataEmptyException(ConstantUtils.ERROR_GET_HOW_MUCH_DAYS_EMPTY);
+        if(howMuchDays == null) {
+            throw new NotFoundException(ConstantUtils.ERROR_GET_HOW_MUCH_DAYS_EMPTY);
         }
-        return howMuchDays.get();
+        return howMuchDays;
     }
 
-    public void setCityName(final String cityName) {
-        if (cityName == null) {
-            throw new CityNameDataException(ConstantUtils.ERROR_CITY_NAME_EMPTY);
-        } else if (cityName.length() > 50) {
-            throw new CityNameDataException(ConstantUtils.ERROR_CITY_NAME_LONGUER);
-        }
-        this.cityName = Optional.of(cityName);
-    }
-
-    public void setHowMuchDays(final String howMuchDays) {
-        try {
-            this.howMuchDays = Optional.of(Integer.parseInt(howMuchDays));
-        } catch (final NumberFormatException e) {
-            throw  new NotIntegerException(ConstantUtils.ERROR_HOW_MUCH_DAYS_NOT_INT);
-        }
+    public void setHowMuchDays(final Integer howMuchDays) {
+        this.howMuchDays = howMuchDays;
     }
 
     public boolean delete() {
-        cityName = Optional.empty();
-        howMuchDays  = Optional.empty();
+        cityName = null;
+        howMuchDays  = null;
 
         return true;
     }

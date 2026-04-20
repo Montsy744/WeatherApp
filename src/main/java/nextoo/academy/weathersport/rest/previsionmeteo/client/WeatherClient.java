@@ -1,6 +1,6 @@
-package nextoo.academy.weathersport.business.rest.previsionmeteo.client;
+package nextoo.academy.weathersport.rest.previsionmeteo.client;
 
-import nextoo.academy.weathersport.business.rest.previsionmeteo.dto.CityWeatherDTO;
+import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiResponse;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.service.annotation.GetExchange;
 import org.springframework.web.service.annotation.HttpExchange;
@@ -9,5 +9,5 @@ import org.springframework.web.service.annotation.HttpExchange;
 public interface WeatherClient {
 
     @GetExchange("/{cityName}")
-    CityWeatherDTO getCityWeather(@PathVariable String cityName);
+    CityWeatherApiResponse getCityWeather(@PathVariable final String cityName);
 }

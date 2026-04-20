@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/data")
 public interface DataController {
     @PostMapping
-    DataResponse postData(@RequestBody DataRequest data);
+    ResponseEntity<DataResponse> creat(@RequestBody DataRequest data);
 
     @DeleteMapping
-    ResponseEntity.BodyBuilder deleteData();
+    ResponseEntity<Void> deleteData();
 }

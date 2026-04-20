@@ -24,25 +24,19 @@ public class ExceptionHandlerAdvisor {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler({FailHotDayException.class})
-    public ResponseEntity<Object> handleFailHotDayException(final Exception ex, final WebRequest request){
+    @ExceptionHandler({NotFoundException.class})
+    public ResponseEntity<Object> handleNotFoundException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler({DataEmptyException.class})
-    public ResponseEntity<Object> handleDataEmptyException(final Exception ex, final WebRequest request){
-        log.error(ex.getMessage(), ex);
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
-
-    @ExceptionHandler({CityNameDataException.class})
+    @ExceptionHandler({EmptyCityNameException.class})
     public ResponseEntity<Object> handleCityNameDataException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler({NotIntegerException.class})
+    @ExceptionHandler({ParsingFailException.class})
     public ResponseEntity<Object> handleNotIntegerException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);

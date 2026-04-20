@@ -11,6 +11,5 @@ public class ConstantUtils {
     public final static String ERROR_GET_HOW_MUCH_DAYS_EMPTY = "Le nombre de jours n'as pas été fourni au server";
     public final static String ERROR_GET_CITY_NAME_EMPTY = "Le nom de la ville rechercher n'as pas été indiqué au server";
     public final static DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-    public final static boolean IS_RAINY = true;
-    public final static boolean IS_SUNDAY = false;
+    public static final DateTimeFormatter HOUR_FORMATTER = DateTimeFormatter.ofPattern("H'H'mm");
 }

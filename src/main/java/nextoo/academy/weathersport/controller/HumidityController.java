@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/humidity")
 public interface HumidityController {
     @GetMapping("/{cityName}")
-    ResponseEntity<HumidityResponse> getHumidityInfo(@PathVariable final String cityName);
-    @GetMapping("")
-    ResponseEntity<HumidityResponse> getHumidityInfo();
+    ResponseEntity<HumidityResponse> getByCityName(@PathVariable final String cityName);
+    @GetMapping
+    ResponseEntity<HumidityResponse> getDefault();
 }

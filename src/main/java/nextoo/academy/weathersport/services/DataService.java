@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.business.services;
+package nextoo.academy.weathersport.services;
 
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.config.Data;
@@ -16,7 +16,7 @@ public class DataService {
         data.setCityName(dataRequest.cityName());
         data.setHowMuchDays(dataRequest.numberDays());
 
-        return new DataResponse(dataRequest.cityName(), Integer.parseInt(dataRequest.numberDays()));
+        return new DataResponse(dataRequest.cityName(), dataRequest.numberDays());
     }
 
     public boolean deleteData() {
