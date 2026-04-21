@@ -1,10 +1,10 @@
 package nextoo.academy.weathersport.controller.impl;
 
 import lombok.RequiredArgsConstructor;
-import nextoo.academy.weathersport.services.DataService;
+import nextoo.academy.weathersport.service.DataService;
 import nextoo.academy.weathersport.controller.DataController;
 import nextoo.academy.weathersport.dto.request.DataRequest;
-import nextoo.academy.weathersport.dto.response.DataResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.DataResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;

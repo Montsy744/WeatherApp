@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.controller;
 
 import nextoo.academy.weathersport.dto.request.DataRequest;
-import nextoo.academy.weathersport.dto.response.DataResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.DataResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

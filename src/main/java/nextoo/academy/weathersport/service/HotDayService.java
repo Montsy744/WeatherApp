@@ -1,10 +1,10 @@
-package nextoo.academy.weathersport.services;
+package nextoo.academy.weathersport.service;
 
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.rest.previsionmeteo.ApiWeatherService;
 import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiResponse;
 import nextoo.academy.weathersport.config.Data;
-import nextoo.academy.weathersport.dto.response.DayInfoResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.DayInfoResponse;
 import nextoo.academy.weathersport.exception.NotFoundException;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;

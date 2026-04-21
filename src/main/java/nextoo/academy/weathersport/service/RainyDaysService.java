@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.services;
+package nextoo.academy.weathersport.service;
 
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.rest.previsionmeteo.ApiWeatherService;
@@ -7,8 +7,8 @@ import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiRespons
 import nextoo.academy.weathersport.config.Data;
 import nextoo.academy.weathersport.dto.CityInfoDto;
 import nextoo.academy.weathersport.dto.HourInfoDto;
-import nextoo.academy.weathersport.dto.response.CityWeatherSportResponse;
-import nextoo.academy.weathersport.dto.response.DayInfoResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherSportResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.DayInfoResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.*;

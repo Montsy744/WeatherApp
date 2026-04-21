@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.dto.response;
+package nextoo.academy.weathersport.dto.response.api.weather;
 
 import lombok.Builder;
 import nextoo.academy.weathersport.dto.HourInfoDto;
@@ -10,7 +10,6 @@ import java.time.LocalTime;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import static nextoo.academy.weathersport.utils.ConstantUtils.HOUR_FORMATTER;

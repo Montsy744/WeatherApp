@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.dto.response;
+package nextoo.academy.weathersport.dto.response.api.weather;
 
 import java.util.Map;
 

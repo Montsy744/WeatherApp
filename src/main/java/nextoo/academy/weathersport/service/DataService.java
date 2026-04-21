@@ -1,9 +1,9 @@
-package nextoo.academy.weathersport.services;
+package nextoo.academy.weathersport.service;
 
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.config.Data;
 import nextoo.academy.weathersport.dto.request.DataRequest;
-import nextoo.academy.weathersport.dto.response.DataResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.DataResponse;
 import org.springframework.stereotype.Service;
 
 @Service
