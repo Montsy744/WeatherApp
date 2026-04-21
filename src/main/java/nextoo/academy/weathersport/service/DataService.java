@@ -19,8 +19,8 @@ public class DataService {
         return new DataResponse(dataRequest.cityName(), dataRequest.numberDays());
     }
 
-    public boolean deleteData() {
-        return data.delete();
+    public void deleteData() {
+        data.delete();
     }
 
     public DataResponse updateData(final DataRequest dataRequest) {

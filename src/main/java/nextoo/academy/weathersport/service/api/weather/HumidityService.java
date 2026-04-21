@@ -9,6 +9,7 @@ import nextoo.academy.weathersport.dto.response.api.weather.HumidityResponse;
 import nextoo.academy.weathersport.exception.AvgCalculeException;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.util.Map;
 import java.util.OptionalDouble;
@@ -64,7 +65,7 @@ public class HumidityService {
 
     private Double getAvg(final CityWeatherApiResponse.FcstDayDTO day) {
         OptionalDouble avg = day.hourlyData().values().stream()
-                .filter(h -> h.RH2m() != null)
+                .filter(h -> ObjectUtils.isEmpty(h.RH2m()))
                 .mapToInt(CityWeatherApiResponse.HourlyDataDTO::RH2m)
                 .average();
 

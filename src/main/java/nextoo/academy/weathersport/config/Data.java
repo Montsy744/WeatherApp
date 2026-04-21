@@ -37,10 +37,8 @@ public class Data {
         this.howMuchDays = howMuchDays;
     }
 
-    public boolean delete() {
+    public void delete() {
         cityName = null;
         howMuchDays  = null;
-
-        return true;
     }
 }

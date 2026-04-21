@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface SportRepository extends JpaRepository<SportEntity, Integer> {
-    @Override
-    List<SportEntity> findAll();
+    List<SportEntity> findByIndoorTrue();
+    List<SportEntity> findByPre(final String weather);
 }

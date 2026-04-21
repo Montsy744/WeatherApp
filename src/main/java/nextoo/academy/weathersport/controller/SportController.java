@@ -1,0 +1,22 @@
+package nextoo.academy.weathersport.controller;
+
+import nextoo.academy.weathersport.dto.response.database.SportBasicResponse;
+import nextoo.academy.weathersport.dto.response.database.SportResponse;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.List;
+
+@RequestMapping("/sports")
+public interface SportController {
+    @GetMapping
+    ResponseEntity<List<SportBasicResponse>> getAllSports();
+
+    @GetMapping("/indoor")
+    ResponseEntity<List<SportBasicResponse>> getByIndoorTrue();
+
+    @GetMapping("/preference/{weather}")
+    ResponseEntity<List<SportResponse>> getByPreference(@PathVariable final String weather);
+}

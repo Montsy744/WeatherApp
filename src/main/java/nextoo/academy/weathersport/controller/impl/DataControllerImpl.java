@@ -1,5 +1,6 @@
 package nextoo.academy.weathersport.controller.impl;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.service.DataService;
 import nextoo.academy.weathersport.controller.DataController;
@@ -19,7 +20,7 @@ public class DataControllerImpl implements DataController {
 
     private final DataService service;
 
-    public ResponseEntity<DataResponse> creat(@RequestBody @Validated final DataRequest data) {
+    public ResponseEntity<DataResponse> creat(@RequestBody @Valid final DataRequest data) {
         final DataResponse response = service.newPostData(data);
         return ResponseEntity.status(CREATED).body(response);
     }
@@ -31,7 +32,7 @@ public class DataControllerImpl implements DataController {
     }
 
     @Override
-    public ResponseEntity<DataResponse> update(@RequestBody @Validated final DataRequest data) {
+    public ResponseEntity<DataResponse> update(@RequestBody @Valid final DataRequest data) {
         return ResponseEntity.status(NO_CONTENT).body(service.updateData(data));
     }
 }
