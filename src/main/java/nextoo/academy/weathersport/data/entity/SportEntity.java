@@ -23,6 +23,6 @@ public class SportEntity {
     @Column(columnDefinition = "boolean default false")
     private boolean outdoor;
 
-    @OneToMany(mappedBy = "sport")
+    @OneToMany(mappedBy = "sport", cascade = CascadeType.ALL, orphanRemoval = true)
     List<PreferenceEntity> preferences;
 }

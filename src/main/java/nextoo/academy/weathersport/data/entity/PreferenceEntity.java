@@ -17,7 +17,7 @@ public class PreferenceEntity {
     @Column(name = "weather_type")
     private WeatherType weatherType;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY) //par défaut pas appelé mais si on l'appelle alors ca le charge
     @JoinColumn(name = "id_sport", referencedColumnName = "id")
     private SportEntity sport;
 }

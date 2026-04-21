@@ -31,12 +31,13 @@ public class SportService {
     }
 
     public List<SportResponse> getByPreference(final String weather) {
+        WeatherType enumType;
         try  {
-            WeatherType.valueOf(weather.toUpperCase());
+            enumType = WeatherType.valueOf(weather.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new FalseWeatherArgumentException(ConstantUtils.ERROR_WEATHER_ARGUMENT_GIVEN_IS_FALSE);
         }
-        List<SportEntity> sportEntityList = repository.findByPreferencesWeatherType(weather);
+        List<SportEntity> sportEntityList = repository.findByPreferencesWeatherType(enumType);
         return sportEntityList.stream().map(SportResponse::from).toList();
     }
 

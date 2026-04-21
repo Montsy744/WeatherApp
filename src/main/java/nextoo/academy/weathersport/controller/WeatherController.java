@@ -10,23 +10,24 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @RequestMapping("/city")
 public interface WeatherController {
-    @GetMapping("/{cityName}")
-    ResponseEntity<CityWeatherSportResponse> getByCityName(@PathVariable final String cityName);
     @GetMapping
     ResponseEntity<CityWeatherSportResponse> getDefault();
 
-    @GetMapping("/{cityName}/rainyDay")
-    ResponseEntity<CityWeatherSportResponse> getByCityNameRainy(@PathVariable String cityName);
     @GetMapping("/rainyDay")
     ResponseEntity<CityWeatherSportResponse> getDefaultRainy();
-
-    @GetMapping("/{cityName}/humidity")
-    ResponseEntity<HumidityResponse> getByCityNameHumidity(@PathVariable final String cityName);
     @GetMapping("/humidity")
     ResponseEntity<HumidityResponse> getDefaultHumidity();
-
-    @GetMapping("/{cityName}/hotDay")
-    ResponseEntity<DayInfoResponse> getByCityNameHotDay(@PathVariable final String cityName);
     @GetMapping("/hotDay")
     ResponseEntity<DayInfoResponse> getDefaultHotDay();
+
+    @GetMapping("/{cityName}")
+    ResponseEntity<CityWeatherSportResponse> getByCityName(@PathVariable final String cityName);
+
+    @GetMapping("/{cityName}/rainyDay")
+    ResponseEntity<CityWeatherSportResponse> getByCityNameRainy(@PathVariable String cityName);
+    @GetMapping("/{cityName}/humidity")
+    ResponseEntity<HumidityResponse> getByCityNameHumidity(@PathVariable final String cityName);
+    @GetMapping("/{cityName}/hotDay")
+    ResponseEntity<DayInfoResponse> getByCityNameHotDay(@PathVariable final String cityName);
+
 }

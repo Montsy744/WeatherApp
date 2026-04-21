@@ -4,6 +4,7 @@ import lombok.Setter;
 import nextoo.academy.weathersport.exception.NotFoundException;
 import nextoo.academy.weathersport.exception.ParsingFailException;
 import nextoo.academy.weathersport.utils.ConstantUtils;
+import org.springframework.util.StringUtils;
 
 
 public class Data {

@@ -1,6 +1,7 @@
 package nextoo.academy.weathersport.dto.response.database;
 
 import lombok.Builder;
+import nextoo.academy.weathersport.bo.WeatherType;
 import nextoo.academy.weathersport.data.entity.PreferenceEntity;
 import nextoo.academy.weathersport.data.entity.SportEntity;
 
@@ -10,7 +11,7 @@ import java.util.List;
 public record SportResponse(
         Integer id,
         String name,
-        List<String> preferences
+        List<WeatherType> preferences
 ) {
     public static SportResponse from(final SportEntity sportEntity) {
         return SportResponse.builder()
