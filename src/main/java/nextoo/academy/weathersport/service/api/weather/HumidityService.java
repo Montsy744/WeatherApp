@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.service;
+package nextoo.academy.weathersport.service.api.weather;
 
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.rest.previsionmeteo.ApiWeatherService;
