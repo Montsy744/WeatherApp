@@ -31,4 +31,9 @@ public class SportControllerImpl implements SportController {
     public ResponseEntity<List<SportResponse>> getByPreference(final String weather) {
         return ResponseEntity.of(Optional.ofNullable(service.getByPreference(weather)));
     }
+
+    @Override
+    public ResponseEntity<List<SportResponse>> getByPreference(String weather, String where) {
+        return ResponseEntity.of(Optional.ofNullable(service.getByPreferenceInOut(weather, where)));
+    }
 }

@@ -19,4 +19,6 @@ public interface SportController {
 
     @GetMapping("/preference/{weather}")
     ResponseEntity<List<SportResponse>> getByPreference(@PathVariable final String weather);
+    @GetMapping("/preference/{weather}/{where}")
+    ResponseEntity<List<SportResponse>>  getByPreference(@PathVariable final String weather, @PathVariable final String where);
 }

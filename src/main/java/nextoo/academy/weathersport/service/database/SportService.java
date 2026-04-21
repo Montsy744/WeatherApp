@@ -1,16 +1,18 @@
 package nextoo.academy.weathersport.service.database;
 
 import lombok.RequiredArgsConstructor;
+import nextoo.academy.weathersport.bo.InOutdoorType;
 import nextoo.academy.weathersport.bo.WeatherType;
 import nextoo.academy.weathersport.data.entity.SportEntity;
 import nextoo.academy.weathersport.data.repository.SportRepository;
 import nextoo.academy.weathersport.dto.response.database.SportBasicResponse;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
-import nextoo.academy.weathersport.exception.FalseWeatherArgumentException;
+import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.beans.factory.ListableBeanFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -35,9 +37,27 @@ public class SportService {
         try  {
             enumType = WeatherType.valueOf(weather.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new FalseWeatherArgumentException(ConstantUtils.ERROR_WEATHER_ARGUMENT_GIVEN_IS_FALSE);
+            throw new FalseArgumentException(ConstantUtils.ERROR_WEATHER_ARGUMENT_GIVEN_IS_FALSE);
         }
         List<SportEntity> sportEntityList = repository.findByPreferencesWeatherType(enumType);
+        return sportEntityList.stream().map(SportResponse::from).toList();
+    }
+
+    public List<SportResponse> getByPreferenceInOut(final String weather, final String where) {
+        WeatherType weatherType;
+        InOutdoorType  inOutdoorType;
+        try  {
+            weatherType = WeatherType.valueOf(weather.toUpperCase());
+            inOutdoorType = InOutdoorType.valueOf(where.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new FalseArgumentException(ConstantUtils.ERROR_WEATHER_IN_OUT_ARGUMENT_GIVEN_IS_FALSE);
+        }
+        List<SportEntity> sportEntityList = new ArrayList<>();
+        if(inOutdoorType == InOutdoorType.OUTDOOR) {
+            sportEntityList = repository.findByPreferencesWeatherTypeAndOutdoorTrue(weatherType);
+        } else {
+            sportEntityList = repository.findByPreferencesWeatherTypeAndIndoorTrue(weatherType);
+        }
         return sportEntityList.stream().map(SportResponse::from).toList();
     }
 
