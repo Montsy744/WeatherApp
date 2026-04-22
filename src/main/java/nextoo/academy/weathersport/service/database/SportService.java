@@ -13,6 +13,7 @@ import org.springframework.beans.factory.ListableBeanFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -43,20 +44,22 @@ public class SportService {
         return sportEntityList.stream().map(SportResponse::from).toList();
     }
 
-    public List<SportResponse> getByPreferenceInOut(final String weather, final String where) {
-        WeatherType weatherType;
+    public List<SportResponse> getByPreferenceInOut(final String weathers, final String where) {
+
+        List<String> weatherString = Arrays.stream(weathers.trim().split(",")).toList();
+        List<WeatherType> weatherType;
         InOutdoorType  inOutdoorType;
         try  {
-            weatherType = WeatherType.valueOf(weather.toUpperCase());
+            weatherType = weatherString.stream().map(weather -> WeatherType.valueOf(weather.toUpperCase())).toList();
             inOutdoorType = InOutdoorType.valueOf(where.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new FalseArgumentException(ConstantUtils.ERROR_WEATHER_IN_OUT_ARGUMENT_GIVEN_IS_FALSE);
+            throw new FalseArgumentException(ConstantUtils.ERROR_WEATHER_IN_OUT_ARGUMENT_GIVEN_IS_FALSE + " ---- " + e.getMessage());
         }
         List<SportEntity> sportEntityList = new ArrayList<>();
         if(inOutdoorType == InOutdoorType.OUTDOOR) {
-            sportEntityList = repository.findByPreferencesWeatherTypeAndOutdoorTrue(weatherType);
+            sportEntityList = repository.findByPreferencesWeatherTypeInAndOutdoorTrue(weatherType);
         } else {
-            sportEntityList = repository.findByPreferencesWeatherTypeAndIndoorTrue(weatherType);
+            sportEntityList = repository.findByPreferencesWeatherTypeInAndIndoorTrue(weatherType);
         }
         return sportEntityList.stream().map(SportResponse::from).toList();
     }

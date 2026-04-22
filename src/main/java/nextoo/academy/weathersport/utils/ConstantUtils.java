@@ -11,7 +11,7 @@ public class ConstantUtils {
     public final static String ERROR_GET_HOW_MUCH_DAYS_EMPTY = "Le nombre de jours n'as pas été fourni au server";
     public final static String ERROR_GET_CITY_NAME_EMPTY = "Le nom de la ville rechercher n'as pas été indiqué au server";
     public final static String ERROR_WEATHER_ARGUMENT_GIVEN_IS_FALSE = "Le type de météo donné est faux. Il doit être du type : rain, sun, snow, wind";
-    public final static String ERROR_WEATHER_IN_OUT_ARGUMENT_GIVEN_IS_FALSE = "Le type de météo doit être du type : rain, sun, snow, wind. Le type de où doit être : indoor, outdoor";
+    public final static String ERROR_WEATHER_IN_OUT_ARGUMENT_GIVEN_IS_FALSE = "Le type de météo doit être du type : rain, sun, snow, wind. Si plusieur météo données alors les séparé avec une virgule. Le type de où doit être : indoor, outdoor";
     public final static DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     public static final DateTimeFormatter HOUR_FORMATTER = DateTimeFormatter.ofPattern("H'H'mm");
 }

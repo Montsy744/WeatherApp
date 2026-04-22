@@ -9,6 +9,6 @@ import java.util.List;
 public interface SportRepository extends JpaRepository<SportEntity, Integer> {
     List<SportEntity> findByIndoorTrue();
     List<SportEntity> findByPreferencesWeatherType(final WeatherType weather);
-    List<SportEntity> findByPreferencesWeatherTypeAndIndoorTrue(final WeatherType weather);
-    List<SportEntity> findByPreferencesWeatherTypeAndOutdoorTrue(final WeatherType weather);
+    List<SportEntity> findByPreferencesWeatherTypeInAndIndoorTrue(final List<WeatherType> weather);
+    List<SportEntity> findByPreferencesWeatherTypeInAndOutdoorTrue(final List<WeatherType> weather);
 }
