@@ -29,8 +29,8 @@ public class SportCityServiceImpl implements SportCityService {
     private final SportRepository sportRepository;
 
     public SportCityWeatherResponse getByCityNameDate(final String cityName, final String date) {
-        CityWeatherApiResponse cityWeatherApiResponse = apiWeatherService.getApiData(cityName);
-        CityWeatherApiResponse.FcstDayDTO fcstDay = getFcstDay(cityWeatherApiResponse, date);
+        final CityWeatherApiResponse cityWeatherApiResponse = apiWeatherService.getApiData(cityName);
+        final CityWeatherApiResponse.FcstDayDTO fcstDay = getFcstDay(cityWeatherApiResponse, date);
 
         Map<String, List<SportEntity>> sportsByHour = fcstDay.hourlyData().entrySet().stream()
                 .collect(Collectors.toMap(
@@ -45,10 +45,10 @@ public class SportCityServiceImpl implements SportCityService {
     }
 
     public SportInfoHourResponse getByCityNameHour(final String cityName, final String date, final String hour) {
-        CityWeatherApiResponse cityWeatherApiResponse = apiWeatherService.getApiData(cityName);
-        CityWeatherApiResponse.FcstDayDTO fcstDay = getFcstDay(cityWeatherApiResponse, date);
+        final CityWeatherApiResponse cityWeatherApiResponse = apiWeatherService.getApiData(cityName);
+        final CityWeatherApiResponse.FcstDayDTO fcstDay = getFcstDay(cityWeatherApiResponse, date);
 
-        CityWeatherApiResponse.HourlyDataDTO hourDto = fcstDay.hourlyData().get(hour);
+        final CityWeatherApiResponse.HourlyDataDTO hourDto = fcstDay.hourlyData().get(hour);
         if(ObjectUtils.isEmpty(hourDto)) {
             throw new NotFoundException("L'heure " + hour + " n'a pas été trouvé dans nos server. utilisez le format : 0H00");
         }
@@ -73,7 +73,7 @@ public class SportCityServiceImpl implements SportCityService {
     }
 
     private List<SportEntity> calculateSportsForHour(final CityWeatherApiResponse.HourlyDataDTO hourDetail) {
-        List<WeatherType> hourWheatherType = new ArrayList<>();
+        final List<WeatherType> hourWheatherType = new ArrayList<>();
         if (hourDetail.APCPsfc() == 0) {
             hourWheatherType.add(WeatherType.SUN);
         } else if(hourDetail.ISSNOW() == 0) {
