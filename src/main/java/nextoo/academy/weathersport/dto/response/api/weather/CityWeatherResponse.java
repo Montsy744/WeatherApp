@@ -4,7 +4,7 @@ import nextoo.academy.weathersport.dto.CityInfoDto;
 
 import java.util.Map;
 
-public record CityWeatherSportResponse(
+public record CityWeatherResponse(
         CityInfoDto cityInfoDto,
         Map<String, DayInfoResponse> days
 ) {}

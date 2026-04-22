@@ -1,6 +1,6 @@
 package nextoo.academy.weathersport.controller;
 
-import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherSportResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherResponse;
 import nextoo.academy.weathersport.dto.response.api.weather.DayInfoResponse;
 import nextoo.academy.weathersport.dto.response.api.weather.HumidityResponse;
 import org.springframework.http.ResponseEntity;
@@ -11,20 +11,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/city")
 public interface WeatherController {
     @GetMapping
-    ResponseEntity<CityWeatherSportResponse> getDefault();
+    ResponseEntity<CityWeatherResponse> getDefault();
 
     @GetMapping("/rainyDay")
-    ResponseEntity<CityWeatherSportResponse> getDefaultRainy();
+    ResponseEntity<CityWeatherResponse> getDefaultRainy();
     @GetMapping("/humidity")
     ResponseEntity<HumidityResponse> getDefaultHumidity();
     @GetMapping("/hotDay")
     ResponseEntity<DayInfoResponse> getDefaultHotDay();
 
     @GetMapping("/{cityName}")
-    ResponseEntity<CityWeatherSportResponse> getByCityName(@PathVariable final String cityName);
+    ResponseEntity<CityWeatherResponse> getByCityName(@PathVariable final String cityName);
 
     @GetMapping("/{cityName}/rainyDay")
-    ResponseEntity<CityWeatherSportResponse> getByCityNameRainy(@PathVariable String cityName);
+    ResponseEntity<CityWeatherResponse> getByCityNameRainy(@PathVariable String cityName);
     @GetMapping("/{cityName}/humidity")
     ResponseEntity<HumidityResponse> getByCityNameHumidity(@PathVariable final String cityName);
     @GetMapping("/{cityName}/hotDay")

@@ -3,12 +3,12 @@ package nextoo.academy.weathersport.controller.impl;
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.dto.response.api.weather.DayInfoResponse;
 import nextoo.academy.weathersport.dto.response.api.weather.HumidityResponse;
-import nextoo.academy.weathersport.service.api.weather.HotDayService;
-import nextoo.academy.weathersport.service.api.weather.HumidityService;
-import nextoo.academy.weathersport.service.api.weather.RainyDaysService;
-import nextoo.academy.weathersport.service.api.weather.WeatherService;
+import nextoo.academy.weathersport.service.api.weather.impl.HotDayServiceImpl;
+import nextoo.academy.weathersport.service.api.weather.impl.HumidityServiceImpl;
+import nextoo.academy.weathersport.service.api.weather.impl.RainyDaysServiceImpl;
+import nextoo.academy.weathersport.service.api.weather.impl.WeatherServiceImpl;
 import nextoo.academy.weathersport.controller.WeatherController;
-import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherSportResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,37 +19,37 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class WeatherControllerImpl implements WeatherController {
 
-    private final WeatherService weatherService;
-    private final RainyDaysService rainyDaysService;
-    private final HumidityService humidityService;
-    private final HotDayService hotDayService;
+    private final WeatherServiceImpl weatherServiceImpl;
+    private final RainyDaysServiceImpl rainyDaysServiceImpl;
+    private final HumidityServiceImpl humidityServiceImpl;
+    private final HotDayServiceImpl hotDayService;
 
-    public ResponseEntity<CityWeatherSportResponse> getByCityName(@PathVariable final String cityName) {
-        return ResponseEntity.of(Optional.ofNullable(weatherService.getWeatherResponse(cityName)));
+    public ResponseEntity<CityWeatherResponse> getByCityName(@PathVariable final String cityName) {
+        return ResponseEntity.of(Optional.ofNullable(weatherServiceImpl.getWeatherResponse(cityName)));
     }
 
-    public ResponseEntity<CityWeatherSportResponse> getDefault() {
-        return ResponseEntity.of(Optional.ofNullable(weatherService.getWeatherResponse()));
-    }
-
-    @Override
-    public ResponseEntity<CityWeatherSportResponse> getByCityNameRainy(String cityName) {
-        return ResponseEntity.of(Optional.ofNullable(rainyDaysService.getRainyDays(cityName)));
+    public ResponseEntity<CityWeatherResponse> getDefault() {
+        return ResponseEntity.of(Optional.ofNullable(weatherServiceImpl.getWeatherResponse()));
     }
 
     @Override
-    public ResponseEntity<CityWeatherSportResponse> getDefaultRainy() {
-        return ResponseEntity.of(Optional.ofNullable(rainyDaysService.getRainyDays()));
+    public ResponseEntity<CityWeatherResponse> getByCityNameRainy(String cityName) {
+        return ResponseEntity.of(Optional.ofNullable(rainyDaysServiceImpl.getRainyDays(cityName)));
+    }
+
+    @Override
+    public ResponseEntity<CityWeatherResponse> getDefaultRainy() {
+        return ResponseEntity.of(Optional.ofNullable(rainyDaysServiceImpl.getRainyDays()));
     }
 
     @Override
     public ResponseEntity<HumidityResponse> getByCityNameHumidity(final String cityName) {
-        return ResponseEntity.of(Optional.ofNullable(humidityService.getHumidityStat(cityName)));
+        return ResponseEntity.of(Optional.ofNullable(humidityServiceImpl.getHumidityStat(cityName)));
     }
 
     @Override
     public ResponseEntity<HumidityResponse> getDefaultHumidity() {
-        return ResponseEntity.of(Optional.ofNullable(humidityService.getHumidityStat()));
+        return ResponseEntity.of(Optional.ofNullable(humidityServiceImpl.getHumidityStat()));
     }
 
     @Override

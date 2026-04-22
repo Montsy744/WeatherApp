@@ -1,72 +1,25 @@
 package nextoo.academy.weathersport.service.api.weather;
 
-import lombok.RequiredArgsConstructor;
-import nextoo.academy.weathersport.rest.previsionmeteo.ApiWeatherService;
-import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiResponse;
-import nextoo.academy.weathersport.config.Data;
 import nextoo.academy.weathersport.dto.CityInfoDto;
-import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherSportResponse;
+import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherResponse;
 import nextoo.academy.weathersport.dto.response.api.weather.DayInfoResponse;
-import org.springframework.stereotype.Service;
+import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiResponse;
 
-import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 
-@Service
-@RequiredArgsConstructor
-public class WeatherService {
-
-    private final ApiWeatherService apiWeatherService;
-    private final Data data;
-
-    public CityWeatherSportResponse getWeatherResponse(final String cityName) {
-        final CityWeatherApiResponse cityWeatherApiResponse = apiWeatherService.getApiData(cityName);
-        return new CityWeatherSportResponse(
-            getCityInfo(cityWeatherApiResponse),
-            getDaysInfo(cityWeatherApiResponse)
-        );
-    }
-
-    public CityWeatherSportResponse getWeatherResponse() {
-        final CityWeatherApiResponse cityWeatherApiResponse = apiWeatherService.getApiData(data.getCityName());
-        return new CityWeatherSportResponse(
-                getCityInfo(cityWeatherApiResponse),
-                getDaysInfo(cityWeatherApiResponse, data.getHowMuchDays())
-        );
-    }
+public interface WeatherService {
+    CityWeatherResponse getWeatherResponse(final String cityName);
+    CityWeatherResponse getWeatherResponse();
 
     private CityInfoDto getCityInfo(final CityWeatherApiResponse cityWeatherApiResponse) {
-        return CityInfoDto.from(cityWeatherApiResponse.cityInfo());
+        return null;
     }
 
     private Map<String, DayInfoResponse> getDaysInfo(final CityWeatherApiResponse cityWeatherApiResponse) {
-        return cityWeatherApiResponse
-                .days()
-                .stream()
-                .map(DayInfoResponse::from)
-                .sorted(Comparator.comparing(DayInfoResponse::date))
-                .collect(Collectors.toMap(
-                        DayInfoResponse::day,
-                        d -> d,
-                        (a, b) -> a,
-                        LinkedHashMap::new
-                ));
+        return null;
     }
 
     private Map<String, DayInfoResponse> getDaysInfo(final CityWeatherApiResponse cityWeatherApiResponse, final Integer daysCount) {
-        return cityWeatherApiResponse
-                .days()
-                .stream()
-                .map(DayInfoResponse::from)
-                .sorted(Comparator.comparing(DayInfoResponse::date))
-                .limit(daysCount)
-                .collect(Collectors.toMap(
-                        DayInfoResponse::day,
-                        d -> d,
-                        (a, b) -> a,
-                        LinkedHashMap::new
-                ));
+        return null;
     }
 }

@@ -53,7 +53,8 @@ public record CityWeatherApiResponse(
             Integer TMP2m,
             Integer RH2m,
             Double APCPsfc,
-            Integer WNDSPD10m
+            Integer WNDSPD10m,
+            Integer ISSNOW
     ) {}
 
     public List<FcstDayDTO> days() {

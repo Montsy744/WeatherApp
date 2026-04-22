@@ -11,4 +11,5 @@ public interface SportRepository extends JpaRepository<SportEntity, Integer> {
     List<SportEntity> findByPreferencesWeatherType(final WeatherType weather);
     List<SportEntity> findByPreferencesWeatherTypeInAndIndoorTrue(final List<WeatherType> weather);
     List<SportEntity> findByPreferencesWeatherTypeInAndOutdoorTrue(final List<WeatherType> weather);
+    List<SportEntity> findByPreferencesWeatherTypeIn(final List<WeatherType> weather);
 }
