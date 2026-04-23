@@ -2,6 +2,7 @@ package nextoo.academy.weathersport.controller.impl;
 
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.controller.SportController;
+import nextoo.academy.weathersport.dto.request.SportRequest;
 import nextoo.academy.weathersport.dto.response.database.SportBasicResponse;
 import nextoo.academy.weathersport.dto.response.database.SportCityWeatherResponse;
 import nextoo.academy.weathersport.dto.response.database.SportInfoHourResponse;
@@ -49,5 +50,10 @@ public class SportControllerImpl implements SportController {
     @Override
     public ResponseEntity<SportInfoHourResponse> getByCityNameHour(final String cityName, final String date, final String hour) {
         return ResponseEntity.of(Optional.ofNullable(cityService.getByCityNameHour(cityName,date, hour)));
+    }
+
+    @Override
+    public ResponseEntity<SportResponse> createSport(final SportRequest request) {
+        return ResponseEntity.of(Optional.ofNullable(service.createSport(request)));
     }
 }

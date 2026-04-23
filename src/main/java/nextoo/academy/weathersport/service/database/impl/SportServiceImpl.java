@@ -3,14 +3,18 @@ package nextoo.academy.weathersport.service.database.impl;
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.bo.InOutdoorType;
 import nextoo.academy.weathersport.bo.WeatherType;
+import nextoo.academy.weathersport.data.entity.PreferenceEntity;
 import nextoo.academy.weathersport.data.entity.SportEntity;
 import nextoo.academy.weathersport.data.repository.SportRepository;
+import nextoo.academy.weathersport.dto.request.SportRequest;
 import nextoo.academy.weathersport.dto.response.database.SportBasicResponse;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.service.database.SportService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -57,12 +61,24 @@ public class SportServiceImpl implements SportService {
         return sportEntityList.stream().map(SportResponse::from).toList();
     }
 
-    public WeatherType getWeatherType(String weather) {
+
+    public WeatherType getWeatherType(final String weather) {
         try  {
             return WeatherType.valueOf(weather.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new FalseArgumentException(ConstantUtils.ERROR_WEATHER_ARGUMENT_GIVEN_IS_FALSE);
         }
+    }
+
+    @Override
+    public SportResponse createSport(final SportRequest request) {
+        SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
+        request.preferences().stream().forEach( weatherType -> {
+            sportEntity.getPreferences().add(PreferenceEntity.create(sportEntity, weatherType));
+        });
+
+        repository.save(sportEntity);
+        return SportResponse.from(sportEntity);
     }
 
 }

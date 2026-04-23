@@ -11,6 +11,7 @@ import nextoo.academy.weathersport.bo.WeatherType;
 @Table( name = "preferences")
 public class PreferenceEntity {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Enumerated(EnumType.STRING)
@@ -20,4 +21,12 @@ public class PreferenceEntity {
     @ManyToOne(fetch = FetchType.LAZY) //par défaut pas appelé mais si on l'appelle alors ca le charge
     @JoinColumn(name = "id_sport", referencedColumnName = "id")
     private SportEntity sport;
+
+
+    public static PreferenceEntity create(final SportEntity sport, final WeatherType weatherType) {
+        PreferenceEntity preferenceEntity = new PreferenceEntity();
+        preferenceEntity.setSport(sport);
+        preferenceEntity.setWeatherType(weatherType);
+        return preferenceEntity;
+    }
 }

@@ -1,13 +1,12 @@
 package nextoo.academy.weathersport.controller;
 
+import nextoo.academy.weathersport.dto.request.SportRequest;
 import nextoo.academy.weathersport.dto.response.database.SportBasicResponse;
 import nextoo.academy.weathersport.dto.response.database.SportCityWeatherResponse;
 import nextoo.academy.weathersport.dto.response.database.SportInfoHourResponse;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,4 +28,7 @@ public interface SportController {
 
     @GetMapping("/city/{cityName}/{date}/{hour}")
     ResponseEntity<SportInfoHourResponse> getByCityNameHour(@PathVariable final String cityName, @PathVariable final String day, @PathVariable final String hour);
+
+    @PostMapping
+    ResponseEntity<SportResponse> createSport(@RequestBody final SportRequest request);
 }
