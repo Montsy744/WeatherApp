@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.exception;
 
 public class AvgCalculeException extends RuntimeException {
-    public AvgCalculeException(String message) {
+    public AvgCalculeException(final String message) {
         super(message);
     }
 }

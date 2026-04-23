@@ -57,7 +57,7 @@ public class RainyDaysServiceImpl implements RainyDaysService {
     }
 
     private boolean containsRainyDay(final DayInfoResponse dayInfo) {
-        Optional<HourInfoDto> rainyDay = dayInfo.hours().values().stream()
+        final Optional<HourInfoDto> rainyDay = dayInfo.hours().values().stream()
                 .filter(hourInfoDto -> hourInfoDto instanceof HourInfoDto rainy && rainy.precipitation() > 0.0 )
                 .findFirst();
         return rainyDay.isPresent();

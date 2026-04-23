@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.exception;
 
 public class MultiLicenseesExcpetion extends RuntimeException {
-    public MultiLicenseesExcpetion(String message) {
+    public MultiLicenseesExcpetion(final String message) {
         super(message);
     }
 }

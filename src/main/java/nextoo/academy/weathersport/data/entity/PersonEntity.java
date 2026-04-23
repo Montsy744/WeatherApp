@@ -27,7 +27,7 @@ public class PersonEntity {
 
 
     public static PersonEntity create(final String firstName, final String lastName) {
-        PersonEntity person = new PersonEntity();
+        final PersonEntity person = new PersonEntity();
         person.firstName = firstName;
         person.lastName = lastName;
         return person;

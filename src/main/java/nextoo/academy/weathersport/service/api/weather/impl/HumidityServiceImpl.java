@@ -64,7 +64,7 @@ public class HumidityServiceImpl {
     }
 
     private Double getAvg(final CityWeatherApiResponse.FcstDayDTO day) {
-        OptionalDouble avg = day.hourlyData().values().stream()
+        final OptionalDouble avg = day.hourlyData().values().stream()
                 .filter(h -> ObjectUtils.isEmpty(h.RH2m()))
                 .mapToInt(CityWeatherApiResponse.HourlyDataDTO::RH2m)
                 .average();

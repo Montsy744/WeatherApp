@@ -27,25 +27,27 @@ public class SportServiceImpl implements SportService {
     private final SportRepository repository;
 
     public List<SportBasicResponse> getAllSports() {
-        List<SportEntity> sportEntities = repository.findAll();
+        final List<SportEntity> sportEntities = repository.findAll();
+
         return sportEntities.stream().map(SportBasicResponse::from).toList();
     }
 
     public List<SportBasicResponse> findByIndoorTrue() {
-        List<SportEntity> sportEntities = repository.findByIndoorTrue();
+        final List<SportEntity> sportEntities = repository.findByIndoorTrue();
+
         return sportEntities.stream().map(SportBasicResponse::from).toList();
     }
 
     public List<SportResponse> getByPreference(final String weather) {
-        WeatherType enumType = getWeatherType(weather);
+        final WeatherType enumType = getWeatherType(weather);
+        final List<SportEntity> sportEntityList = repository.findByPreferencesWeatherType(enumType);
 
-        List<SportEntity> sportEntityList = repository.findByPreferencesWeatherType(enumType);
         return sportEntityList.stream().map(SportResponse::from).toList();
     }
 
     public List<SportResponse> getByPreferenceInOut(final String weathers, final String where) {
 
-        List<String> weatherString = Arrays.stream(weathers.trim().split(",")).toList();
+        final List<String> weatherString = Arrays.stream(weathers.trim().split(",")).toList();
         List<WeatherType> weatherType;
         InOutdoorType  inOutdoorType;
         try  {
@@ -74,7 +76,7 @@ public class SportServiceImpl implements SportService {
 
     @Override
     public SportResponse createSport(final SportRequest request) {
-        SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
+        final SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
         request.preferences().forEach(weatherType -> {
             sportEntity.getPreferences().add(PreferenceEntity.create(sportEntity, weatherType));
         });

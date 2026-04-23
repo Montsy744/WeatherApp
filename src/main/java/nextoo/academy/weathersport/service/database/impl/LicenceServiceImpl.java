@@ -34,7 +34,7 @@ public class LicenceServiceImpl implements LicenceService {
             throw new MultiLicenseesExcpetion("Licence déjà trouvé pour : " + request.sportName() + ". Utilisez PUT pour modifier les données. ");
         }
 
-        LicenseeEntity licensee =  LicenseeEntity.create(person, sport, request.startDate(), request.endDate());
+        final LicenseeEntity licensee =  LicenseeEntity.create(person, sport, request.startDate(), request.endDate());
         licenseRepository.save(licensee);
         return LicenseResponse.from(licensee);
     }
