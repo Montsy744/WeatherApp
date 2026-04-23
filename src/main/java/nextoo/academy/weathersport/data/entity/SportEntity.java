@@ -27,7 +27,7 @@ public class SportEntity {
     List<PreferenceEntity> preferences;
 
     public static SportEntity create(final String name, final boolean indoor, final boolean outdoor , final List<PreferenceEntity> preferences) {
-        SportEntity sport = new SportEntity();
+        final SportEntity sport = new SportEntity();
         sport.name = name;
         sport.indoor = indoor;
         sport.outdoor = outdoor;

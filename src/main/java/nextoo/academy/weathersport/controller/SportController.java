@@ -31,4 +31,7 @@ public interface SportController {
 
     @PostMapping
     ResponseEntity<SportResponse> createSport(@RequestBody final SportRequest request);
+
+    @DeleteMapping("/{name}")
+    ResponseEntity<SportResponse> deleteSport(@PathVariable final String name);
 }

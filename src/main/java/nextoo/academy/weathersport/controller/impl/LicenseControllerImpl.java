@@ -17,7 +17,12 @@ public class LicenseControllerImpl implements LicenceController {
     private final LicenceServiceImpl service;
 
     @Override
-    public ResponseEntity<LicenseResponse> creat(LicenceRequest request) {
+    public ResponseEntity<LicenseResponse> creat(final LicenceRequest request) {
         return ResponseEntity.of(Optional.ofNullable(service.creatLicence(request)));
+    }
+
+    @Override
+    public ResponseEntity<LicenseResponse> update(final LicenceRequest request) {
+        return ResponseEntity.of(Optional.ofNullable(service.updateLicence(request)));
     }
 }

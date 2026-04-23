@@ -12,4 +12,5 @@ public interface SportService {
     List<SportResponse> getByPreference(final String weather);
     List<SportResponse> getByPreferenceInOut(final String weathers, final String where);
     SportResponse createSport(final SportRequest request);
+    SportResponse deleteSport(final String name);
 }

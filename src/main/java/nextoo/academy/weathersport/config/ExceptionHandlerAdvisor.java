@@ -42,4 +42,10 @@ public class ExceptionHandlerAdvisor {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler({FalseArgumentException.class})
+    public ResponseEntity<Object> handleFalseArgumentException(final Exception ex, final WebRequest request){
+        log.error(ex.getMessage(), ex);
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
 }

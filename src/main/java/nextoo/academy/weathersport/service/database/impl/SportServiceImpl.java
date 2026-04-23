@@ -10,6 +10,7 @@ import nextoo.academy.weathersport.dto.request.SportRequest;
 import nextoo.academy.weathersport.dto.response.database.SportBasicResponse;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
+import nextoo.academy.weathersport.exception.NotFoundException;
 import nextoo.academy.weathersport.service.database.SportService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -73,12 +75,22 @@ public class SportServiceImpl implements SportService {
     @Override
     public SportResponse createSport(final SportRequest request) {
         SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
-        request.preferences().stream().forEach( weatherType -> {
+        request.preferences().forEach(weatherType -> {
             sportEntity.getPreferences().add(PreferenceEntity.create(sportEntity, weatherType));
         });
 
         repository.save(sportEntity);
         return SportResponse.from(sportEntity);
+    }
+
+    @Override
+    public SportResponse deleteSport(final String name) {
+        final Optional<SportEntity> sport = repository.findByName(name);
+        if(sport.isEmpty()) {
+            throw new NotFoundException("Le sport " + name + " n'existe pas dans la BDD");
+        }
+        repository.deleteById(sport.get().getId());
+        return SportResponse.from(sport.get());
     }
 
 }

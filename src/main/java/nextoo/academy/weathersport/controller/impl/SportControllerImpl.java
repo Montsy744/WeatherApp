@@ -9,6 +9,7 @@ import nextoo.academy.weathersport.dto.response.database.SportInfoHourResponse;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import nextoo.academy.weathersport.service.database.impl.SportCityServiceImpl;
 import nextoo.academy.weathersport.service.database.impl.SportServiceImpl;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -55,5 +56,10 @@ public class SportControllerImpl implements SportController {
     @Override
     public ResponseEntity<SportResponse> createSport(final SportRequest request) {
         return ResponseEntity.of(Optional.ofNullable(service.createSport(request)));
+    }
+
+    @Override
+    public ResponseEntity<SportResponse> deleteSport(final String name) {
+        return ResponseEntity.of(Optional.ofNullable(service.deleteSport(name)));
     }
 }
