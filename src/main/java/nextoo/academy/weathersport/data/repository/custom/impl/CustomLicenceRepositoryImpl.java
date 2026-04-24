@@ -31,6 +31,9 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         predicates.add(getActivePredicate(wrapper,cb,root));
         predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName()));
 
+        if(wrapper.indoor().isPresent()){
+            cb.equal(sportJoin.get("indoor"), wrapper.indoor().get());
+        }
 
         query.where(predicates.toArray(new Predicate[]{}));
         return entityManager.createQuery(query).getResultList();
