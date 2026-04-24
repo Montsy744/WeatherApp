@@ -26,28 +26,30 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         query.select(root);
 
         List<Predicate> predicates = new ArrayList<>();
-        if (wrapper.isActive()) {
-            predicates.add(
-                    cb.between(
-                            cb.literal(LocalDate.now()),
-                            root.get("startDateLicense"),
-                            root.get("endDateLicense")
-                    )
-            );
-        } else {
-            predicates.add(
-                    cb.not(
-                        cb.between(
-                            cb.literal(LocalDate.now()),
-                            root.get("startDateLicense"),
-                            root.get("endDateLicense")
-                    )));
-        }
+
+        predicates.add(getActivePredicate(wrapper,cb,root));
 
         Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
         predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName()));
 
         query.where(predicates.toArray(new Predicate[]{}));
         return entityManager.createQuery(query).getResultList();
+    }
+
+    public Predicate getActivePredicate(final LicenceCriteriaWrapper wrapper, final CriteriaBuilder cb, final Root<LicenseeEntity> root) {
+        if(wrapper.isActive()) {
+            return cb.between(
+                    cb.literal(LocalDate.now()),
+                    root.get("startDateLicense"),
+                    root.get("endDateLicense")
+            );
+        } else {
+            return cb.not(
+                    cb.between(
+                            cb.literal(LocalDate.now()),
+                            root.get("startDateLicense"),
+                            root.get("endDateLicense")
+                    ));
+        }
     }
 }
