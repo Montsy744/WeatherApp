@@ -5,7 +5,6 @@ import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
 import nextoo.academy.weathersport.data.entity.LicenseeEntity;
 import nextoo.academy.weathersport.data.entity.SportEntity;
-import nextoo.academy.weathersport.data.repository.LicenseRepository;
 import nextoo.academy.weathersport.model.bo.WeatherType;
 import nextoo.academy.weathersport.model.wrapper.criteria.LicenceCriteriaWrapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -154,6 +153,32 @@ class CustomLicenceRepositoryImplTest {
 
         repository.findAllByCriteria(wrapper);
         verify(cb).equal(indoorPath, true);
+    }
+
+    @Test
+    void findAllByCriteria_shouldAddOutdoor_whenOutdoorIsPresent() {
+
+        when(cb.between(
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any()
+        )).thenReturn(predicate);
+        when(cb.not(predicate)).thenReturn(predicate);
+        Path<String> namePath = mock();
+        doReturn(namePath).when(sportJoin).get("name");
+        Path<Boolean> outdoorPath = mock();
+        doReturn(outdoorPath).when(sportJoin).get("outdoor");
+
+        wrapper = new LicenceCriteriaWrapper(
+                false,
+                "Rugby",
+                Optional.empty(),
+                Optional.of(true),
+                List.of(WeatherType.values())
+        );
+
+        repository.findAllByCriteria(wrapper);
+        verify(cb).equal(outdoorPath, true);
     }
 
 }
