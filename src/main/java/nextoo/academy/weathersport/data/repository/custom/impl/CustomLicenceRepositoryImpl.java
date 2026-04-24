@@ -1,12 +1,10 @@
 package nextoo.academy.weathersport.data.repository.custom.impl;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.*;
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.data.entity.LicenseeEntity;
+import nextoo.academy.weathersport.data.entity.SportEntity;
 import nextoo.academy.weathersport.data.repository.custom.CustomLicenceRepository;
 import nextoo.academy.weathersport.model.wrapper.criteria.LicenceCriteriaWrapper;
 
@@ -47,7 +45,6 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         }
 
         query.where(predicates.toArray(new Predicate[]{}));
-
-        return List.of();
+        return entityManager.createQuery(query).getResultList();
     }
 }

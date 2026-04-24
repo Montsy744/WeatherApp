@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
 import nextoo.academy.weathersport.data.entity.LicenseeEntity;
+import nextoo.academy.weathersport.data.entity.SportEntity;
 import nextoo.academy.weathersport.data.repository.LicenseRepository;
 import nextoo.academy.weathersport.model.bo.WeatherType;
 import nextoo.academy.weathersport.model.wrapper.criteria.LicenceCriteriaWrapper;
@@ -32,6 +33,7 @@ class CustomLicenceRepositoryImplTest {
     @Mock private Predicate predicate;
     @Mock private TypedQuery<LicenseeEntity> typedQuery;
     @Mock private Expression<LocalDate> localDateExpression;
+    @Mock private Join<LicenseeEntity, SportEntity> sportJoin;
 
     private LicenceCriteriaWrapper wrapper;
 
@@ -45,6 +47,7 @@ class CustomLicenceRepositoryImplTest {
         when(query.select(root)).thenReturn(query);
         when(entityManager.createQuery(query)).thenReturn(typedQuery);
         when(typedQuery.getResultList()).thenReturn(List.of());
+        when(root.<LicenseeEntity, SportEntity>join("sport", JoinType.INNER)).thenReturn(sportJoin);
     }
 
     @Test
@@ -100,6 +103,31 @@ class CustomLicenceRepositoryImplTest {
                 ArgumentMatchers.<Expression<LocalDate>>any()
         );
         verify(cb).not(predicate);
+    }
+
+    @Test
+    void findAllByCriteria_shouldAddWithName() {
+
+        when(cb.between(
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any()
+        )).thenReturn(predicate);
+        when(cb.not(predicate)).thenReturn(predicate);
+
+        Path<String> namePath = mock();
+        doReturn(namePath).when(sportJoin).get("name");
+
+        wrapper = new LicenceCriteriaWrapper(
+                false,
+                "Rugby",
+                Optional.empty(),
+                Optional.empty(),
+                List.of(WeatherType.values())
+        );
+
+        repository.findAllByCriteria(wrapper);
+        verify(cb).equal(namePath, "Rugby");
     }
 
 }
