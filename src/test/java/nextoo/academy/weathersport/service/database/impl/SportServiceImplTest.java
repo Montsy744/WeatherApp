@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.service.database.impl;
 
 
-import nextoo.academy.weathersport.bo.WeatherType;
+import nextoo.academy.weathersport.model.bo.WeatherType;
 import nextoo.academy.weathersport.data.entity.PreferenceEntity;
 import nextoo.academy.weathersport.data.entity.SportEntity;
 import nextoo.academy.weathersport.data.repository.SportRepository;

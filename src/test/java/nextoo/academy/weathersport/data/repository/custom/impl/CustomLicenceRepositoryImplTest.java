@@ -1,0 +1,105 @@
+package nextoo.academy.weathersport.data.repository.custom.impl;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.*;
+import nextoo.academy.weathersport.data.entity.LicenseeEntity;
+import nextoo.academy.weathersport.data.repository.LicenseRepository;
+import nextoo.academy.weathersport.model.bo.WeatherType;
+import nextoo.academy.weathersport.model.wrapper.criteria.LicenceCriteriaWrapper;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentMatchers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class CustomLicenceRepositoryImplTest {
+
+    @Mock private EntityManager entityManager;
+    @Mock private CriteriaBuilder cb;
+    @Mock private CriteriaQuery<LicenseeEntity> query;
+    @Mock private Root<LicenseeEntity> root;
+    @Mock private Predicate predicate;
+    @Mock private TypedQuery<LicenseeEntity> typedQuery;
+    @Mock private Expression<LocalDate> localDateExpression;
+
+    private LicenceCriteriaWrapper wrapper;
+
+    @InjectMocks private CustomLicenceRepositoryImpl repository;
+
+    @BeforeEach
+    void setUp() {
+        when(entityManager.getCriteriaBuilder()).thenReturn(cb);
+        when(cb.createQuery(LicenseeEntity.class)).thenReturn(query);
+        when(query.from(LicenseeEntity.class)).thenReturn(root);
+        when(query.select(root)).thenReturn(query);
+        when(entityManager.createQuery(query)).thenReturn(typedQuery);
+        when(typedQuery.getResultList()).thenReturn(List.of());
+    }
+
+    @Test
+    void findAllByCriteria_shouldAddBetweenPredicate_whenIsActiveTrue() {
+        when(cb.literal(any(LocalDate.class))).thenReturn(localDateExpression);
+        when(cb.between(
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any()
+        )).thenReturn(predicate);
+
+        wrapper = new LicenceCriteriaWrapper(
+                true,
+                "Rugby",
+                Optional.empty(),
+                Optional.empty(),
+                List.of(WeatherType.values())
+        );
+
+        repository.findAllByCriteria(wrapper);
+
+        verify(cb).between(
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any()
+        );
+        verify(cb, never()).not(any());
+    }
+
+    @Test
+    void findAllByCriteria_shouldAddNotBetweenPredicate_whenIsActiveFalse() {
+
+        when(cb.between(
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any()
+        )).thenReturn(predicate);
+        when(cb.not(predicate)).thenReturn(predicate);
+
+        wrapper = new LicenceCriteriaWrapper(
+                false,
+                "Rugby",
+                Optional.empty(),
+                Optional.empty(),
+                List.of(WeatherType.values())
+        );
+
+        repository.findAllByCriteria(wrapper);
+
+        verify(cb).between(
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any()
+        );
+        verify(cb).not(predicate);
+    }
+
+}
