@@ -1,7 +1,7 @@
-package nextoo.academy.weathersport.data.repository;
+package nextoo.academy.weathersport.repository;
 
-import nextoo.academy.weathersport.model.bo.WeatherType;
-import nextoo.academy.weathersport.data.entity.SportEntity;
+import nextoo.academy.weathersport.enumeration.WeatherType;
+import nextoo.academy.weathersport.entity.SportEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

@@ -1,11 +1,11 @@
 package nextoo.academy.weathersport.service.database.impl;
 
-import nextoo.academy.weathersport.data.entity.LicenseeEntity;
-import nextoo.academy.weathersport.data.entity.PersonEntity;
-import nextoo.academy.weathersport.data.entity.SportEntity;
-import nextoo.academy.weathersport.data.repository.LicenseRepository;
-import nextoo.academy.weathersport.data.repository.PersonRepository;
-import nextoo.academy.weathersport.data.repository.SportRepository;
+import nextoo.academy.weathersport.entity.LicenseeEntity;
+import nextoo.academy.weathersport.entity.PersonEntity;
+import nextoo.academy.weathersport.entity.SportEntity;
+import nextoo.academy.weathersport.repository.LicenseRepository;
+import nextoo.academy.weathersport.repository.PersonRepository;
+import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.exception.MultiLicenseesExcpetion;

@@ -1,6 +1,6 @@
-package nextoo.academy.weathersport.data.repository;
+package nextoo.academy.weathersport.repository;
 
-import nextoo.academy.weathersport.data.entity.PersonEntity;
+import nextoo.academy.weathersport.entity.PersonEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

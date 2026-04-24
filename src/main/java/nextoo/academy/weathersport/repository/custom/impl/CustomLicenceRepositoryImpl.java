@@ -1,14 +1,15 @@
-package nextoo.academy.weathersport.data.repository.custom.impl;
+package nextoo.academy.weathersport.repository.custom.impl;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import nextoo.academy.weathersport.data.entity.LicenseeEntity;
-import nextoo.academy.weathersport.data.entity.PreferenceEntity;
-import nextoo.academy.weathersport.data.entity.SportEntity;
-import nextoo.academy.weathersport.data.repository.custom.CustomLicenceRepository;
-import nextoo.academy.weathersport.model.wrapper.criteria.LicenceCriteriaWrapper;
+import nextoo.academy.weathersport.entity.LicenseeEntity;
+import nextoo.academy.weathersport.entity.PreferenceEntity;
+import nextoo.academy.weathersport.entity.SportEntity;
+import nextoo.academy.weathersport.repository.custom.CustomLicenceRepository;
+import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -28,7 +29,6 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
         Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
-        Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.LEFT);
 
         List<Predicate> predicates = new ArrayList<>();
 
@@ -36,19 +36,25 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName()));
 
         if(wrapper.indoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("indoor"), wrapper.indoor().get()));
+            predicates.add(cb.equal(sportJoin.get("indoor"), !wrapper.indoor().get()));
         }
         if(wrapper.outdoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get()));
+            predicates.add(cb.equal(sportJoin.get("outdoor"), !wrapper.outdoor().get()));
         }
         if (wrapper.weatherTypeList() != null && !wrapper.weatherTypeList().isEmpty()) {
-            predicates.add(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList()));
+            Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.LEFT);
+            preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList()));
+            predicates.add(preferenceJoin.get("weatherType").isNotNull());
         }
 
         query.where(predicates.toArray(new Predicate[]{}));
         log.info("query: {}", query.toString());
 
+        TypedQuery<LicenseeEntity> typedQuery = entityManager.createQuery(query);
+        log.info("SQL: {}", typedQuery.unwrap(org.hibernate.query.Query.class).getQueryString());
+
         List<LicenseeEntity> result = entityManager.createQuery(query).getResultList();
+
         log.info(result.toString());
         return result;
     }

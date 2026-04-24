@@ -1,10 +1,10 @@
 package nextoo.academy.weathersport.dto.response.database;
 
 import lombok.Builder;
-import nextoo.academy.weathersport.model.bo.InOutdoorType;
-import nextoo.academy.weathersport.model.bo.WeatherType;
-import nextoo.academy.weathersport.data.entity.PreferenceEntity;
-import nextoo.academy.weathersport.data.entity.SportEntity;
+import nextoo.academy.weathersport.enumeration.InOutdoorType;
+import nextoo.academy.weathersport.enumeration.WeatherType;
+import nextoo.academy.weathersport.entity.PreferenceEntity;
+import nextoo.academy.weathersport.entity.SportEntity;
 
 import java.util.List;
 

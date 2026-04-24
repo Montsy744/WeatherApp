@@ -1,6 +1,6 @@
-package nextoo.academy.weathersport.model.wrapper.criteria;
+package nextoo.academy.weathersport.entity.model.criteria;
 
-import nextoo.academy.weathersport.model.bo.WeatherType;
+import nextoo.academy.weathersport.enumeration.WeatherType;
 
 import java.util.List;
 import java.util.Optional;

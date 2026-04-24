@@ -1,10 +1,10 @@
 package nextoo.academy.weathersport.service.database.impl;
 
 
-import nextoo.academy.weathersport.model.bo.WeatherType;
-import nextoo.academy.weathersport.data.entity.PreferenceEntity;
-import nextoo.academy.weathersport.data.entity.SportEntity;
-import nextoo.academy.weathersport.data.repository.SportRepository;
+import nextoo.academy.weathersport.enumeration.WeatherType;
+import nextoo.academy.weathersport.entity.PreferenceEntity;
+import nextoo.academy.weathersport.entity.SportEntity;
+import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.SportRequest;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
@@ -59,25 +59,25 @@ class SportServiceImplTest {
 
     @Test
     void creatSport_shouldCreateAndReturnSport() {
-        sportService.createSport(request);
+        sportService.create(request);
         verify(repository).save(any(SportEntity.class));
     }
 
     @Test
-    void deleteSport_shouldDeleteSport_whenSportExists() {
+    void deleteSport_shouldDeleteSport_whenExists() {
         when(repository.findByName("Rugby")).thenReturn(Optional.of(sport));
 
-        SportResponse result = sportService.deleteSport("Rugby");
+        SportResponse result = sportService.delete("Rugby");
 
         verify(repository).deleteById(sport.getId());
         assertThat(result.name()).isEqualTo("Rugby");
     }
 
     @Test
-    void deleteSport_shouldThrow_NotFoundException_whenSportDoesNotExist() {
+    void deleteSport_shouldThrow_NotFoundException_whenDoesNotExist() {
         when(repository.findByName("Rugby")).thenReturn(Optional.empty());
 
-        assertThrows(NotFoundException.class, () -> sportService.deleteSport("Rugby"));
+        assertThrows(NotFoundException.class, () -> sportService.delete("Rugby"));
 
         verify(repository, never()).deleteById(anyInt());
     }

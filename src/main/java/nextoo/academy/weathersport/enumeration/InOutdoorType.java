@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.model.bo;
+package nextoo.academy.weathersport.enumeration;
 
 public enum InOutdoorType {
     INDOOR,

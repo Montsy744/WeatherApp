@@ -1,8 +1,8 @@
-package nextoo.academy.weathersport.data.repository;
+package nextoo.academy.weathersport.repository;
 
-import nextoo.academy.weathersport.data.entity.LicenseeEntity;
-import nextoo.academy.weathersport.data.entity.LicenseeId;
-import nextoo.academy.weathersport.data.repository.custom.CustomLicenceRepository;
+import nextoo.academy.weathersport.entity.LicenseeEntity;
+import nextoo.academy.weathersport.entity.LicenseeId;
+import nextoo.academy.weathersport.repository.custom.CustomLicenceRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface LicenseRepository extends JpaRepository<LicenseeEntity, LicenseeId>, CustomLicenceRepository {
