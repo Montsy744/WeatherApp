@@ -1,6 +1,6 @@
 package nextoo.academy.weathersport.dto.request;
 
-import nextoo.academy.weathersport.bo.WeatherType;
+import nextoo.academy.weathersport.model.bo.WeatherType;
 
 import java.util.List;
 

@@ -1,8 +1,8 @@
 package nextoo.academy.weathersport.service.database.impl;
 
 import lombok.RequiredArgsConstructor;
-import nextoo.academy.weathersport.bo.InOutdoorType;
-import nextoo.academy.weathersport.bo.WeatherType;
+import nextoo.academy.weathersport.model.bo.InOutdoorType;
+import nextoo.academy.weathersport.model.bo.WeatherType;
 import nextoo.academy.weathersport.data.entity.PreferenceEntity;
 import nextoo.academy.weathersport.data.entity.SportEntity;
 import nextoo.academy.weathersport.data.repository.SportRepository;

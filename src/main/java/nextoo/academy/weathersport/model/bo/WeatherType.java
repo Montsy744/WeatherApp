@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.bo;
+package nextoo.academy.weathersport.model.bo;
 
 public enum WeatherType {
     SUN,

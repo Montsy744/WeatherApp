@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RequestMapping("/sports")
+@RequestMapping({"/sports", "/sports/"})
 public interface SportController {
     @GetMapping
     ResponseEntity<List<SportBasicResponse>> getAllSports();

@@ -14,8 +14,11 @@ import nextoo.academy.weathersport.exception.MultiLicenseesExcpetion;
 import nextoo.academy.weathersport.exception.NotFoundException;
 import nextoo.academy.weathersport.service.database.LicenceService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
+import nextoo.academy.weathersport.model.wrapper.criteria.LicenceCriteriaWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +27,11 @@ public class LicenceServiceImpl implements LicenceService {
     private final PersonRepository personRepository;
     private final SportRepository sportRepository;
     private final LicenseRepository licenseRepository;
+
+    @Override
+    public List<LicenseResponse> findAllByCriteria(final LicenceCriteriaWrapper wrapper) {
+        return licenseRepository.findAllByCriteria(wrapper).stream().map(LicenseResponse::from).toList();
+    }
 
     public LicenseResponse creatLicence(final LicenceRequest request) {
 
