@@ -32,27 +32,25 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
 
         List<Predicate> predicates = new ArrayList<>();
 
-        predicates.add(getActivePredicate(wrapper,cb,root));
-        predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName()));
-
+        if(wrapper.isActive().isPresent()) {
+            predicates.add(getActivePredicate(wrapper,cb,root));
+        }
+        if(wrapper.sportName().isPresent()) {
+            predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName().get()));
+        }
         if(wrapper.indoor().isPresent()){
             predicates.add(cb.equal(sportJoin.get("indoor"), !wrapper.indoor().get()));
         }
         if(wrapper.outdoor().isPresent()){
             predicates.add(cb.equal(sportJoin.get("outdoor"), !wrapper.outdoor().get()));
         }
-        if (wrapper.weatherTypeList() != null && !wrapper.weatherTypeList().isEmpty()) {
+        if (wrapper.weatherTypeList().isPresent()) {
             Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.LEFT);
-            preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList()));
+            preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
             predicates.add(preferenceJoin.get("weatherType").isNotNull());
         }
 
         query.where(predicates.toArray(new Predicate[]{}));
-        log.info("query: {}", query.toString());
-
-        TypedQuery<LicenseeEntity> typedQuery = entityManager.createQuery(query);
-        log.info("SQL: {}", typedQuery.unwrap(org.hibernate.query.Query.class).getQueryString());
-
         List<LicenseeEntity> result = entityManager.createQuery(query).getResultList();
 
         log.info(result.toString());
@@ -60,7 +58,7 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
     }
 
     public Predicate getActivePredicate(final LicenceCriteriaWrapper wrapper, final CriteriaBuilder cb, final Root<LicenseeEntity> root) {
-        if(wrapper.isActive()) {
+        if(wrapper.isActive().get()) {
             return cb.between(
                     cb.literal(LocalDate.now()),
                     root.get("startDateLicense"),

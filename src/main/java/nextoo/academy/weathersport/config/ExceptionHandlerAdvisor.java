@@ -1,12 +1,16 @@
 package nextoo.academy.weathersport.config;
 
 import lombok.extern.slf4j.Slf4j;
+import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import java.util.Arrays;
 
 @ControllerAdvice
 @Slf4j
@@ -46,6 +50,21 @@ public class ExceptionHandlerAdvisor {
     public ResponseEntity<Object> handleFalseArgumentException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<String> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        String value = ex.getValue() instanceof String[] arr
+                ? Arrays.toString(arr)
+                : String.valueOf(ex.getValue());
+
+        String message = String.format(
+                "Valeur invalide '%s' pour le paramètre '%s'. Valeurs acceptées : %s",
+                value,
+                ex.getName(),
+                Arrays.toString(WeatherType.values())
+        );
+        return ResponseEntity.badRequest().body(message);
     }
 
 }

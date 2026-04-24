@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.controller.LicenceController;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
+import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.service.database.impl.LicenceServiceImpl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,7 +19,7 @@ public class LicenseControllerImpl implements LicenceController {
     private final LicenceServiceImpl service;
 
     @Override
-    public ResponseEntity<List<LicenseResponse>> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final String weatherTypeList) {
+    public ResponseEntity<List<LicenseResponse>> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final List<WeatherType> weatherTypeList) {
         return ResponseEntity.of(Optional.ofNullable(service.findAllByCriteria(isActive, sportName, outdoor, indoor, weatherTypeList)));
     }
 

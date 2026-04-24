@@ -33,16 +33,13 @@ public class LicenceServiceImpl implements LicenceService {
     private final LicenseRepository licenseRepository;
 
     @Override
-    public List<LicenseResponse> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final String weatherTypeList) {
-        final Optional<Boolean> indoorOp = ObjectUtils.isEmpty(indoor) ? Optional.empty() : Optional.of(getBoolean(indoor));
-        final Optional<Boolean> outdoorOp = ObjectUtils.isEmpty(outdoor) ? Optional.empty() : Optional.of(getBoolean(outdoor));
-
+    public List<LicenseResponse> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final List<WeatherType> weatherTypeList) {
         final LicenceCriteriaWrapper wrapper = new LicenceCriteriaWrapper(
-                getBoolean(isActive),
-                sportName,
-                indoorOp,
-                outdoorOp,
-                Arrays.stream(weatherTypeList.trim().split(",")).map(string -> WeatherType.valueOf(string.toUpperCase())).toList()
+                ObjectUtils.isEmpty(isActive) ? Optional.empty() : Optional.of(getBoolean(isActive)),
+                ObjectUtils.isEmpty(sportName) ? Optional.empty() : Optional.of(sportName),
+                ObjectUtils.isEmpty(indoor) ? Optional.empty() : Optional.of(getBoolean(indoor)),
+                ObjectUtils.isEmpty(outdoor) ? Optional.empty() : Optional.of(getBoolean(outdoor)),
+                ObjectUtils.isEmpty(weatherTypeList) ? Optional.empty() : Optional.of(weatherTypeList)
         );
 
         log.info("wrapper: {}", wrapper);
