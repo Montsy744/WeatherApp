@@ -24,6 +24,7 @@ public class ConstantUtils {
                     }
                     
                     """;
+    public final static String ERROR_NOT_BOOLEAN = "Erreur dans les valeurs fournis veuillez entrez un boolean pour les pramètres isActive, indoor et outdoor. Pour rappel un bollean s'écrit true ou false. Seul isActive est obligatoire";
     public final static DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     public static final DateTimeFormatter HOUR_FORMATTER = DateTimeFormatter.ofPattern("H'H'mm");
 }

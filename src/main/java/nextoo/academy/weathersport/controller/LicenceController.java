@@ -11,7 +11,13 @@ import java.util.List;
 @RequestMapping("/licensees")
 public interface LicenceController {
     @GetMapping("/criteria")
-    ResponseEntity<List<LicenseResponse>> findAllByCriteria(@RequestBody LicenceCriteriaWrapper wrapper);
+    ResponseEntity<List<LicenseResponse>> findAllByCriteria(
+            @RequestParam final String isActive,
+            @RequestParam final String sportName,
+            @RequestParam(required = false) final String indoor,
+            @RequestParam(required = false) final String outdoor,
+            @RequestParam final String weatherTypeList
+    );
 
     @PostMapping
     ResponseEntity<LicenseResponse> creat(@RequestBody LicenceRequest request);
