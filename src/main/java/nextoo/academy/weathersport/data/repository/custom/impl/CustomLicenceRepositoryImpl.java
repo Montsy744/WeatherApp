@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.*;
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.data.entity.LicenseeEntity;
+import nextoo.academy.weathersport.data.entity.PreferenceEntity;
 import nextoo.academy.weathersport.data.entity.SportEntity;
 import nextoo.academy.weathersport.data.repository.custom.CustomLicenceRepository;
 import nextoo.academy.weathersport.model.wrapper.criteria.LicenceCriteriaWrapper;
@@ -25,6 +26,7 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
         Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
+        Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.INNER);
 
         List<Predicate> predicates = new ArrayList<>();
 
@@ -37,6 +39,7 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         if(wrapper.outdoor().isPresent()){
             cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get());
         }
+        predicates.add(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList()));
 
         query.where(predicates.toArray(new Predicate[]{}));
         return entityManager.createQuery(query).getResultList();
