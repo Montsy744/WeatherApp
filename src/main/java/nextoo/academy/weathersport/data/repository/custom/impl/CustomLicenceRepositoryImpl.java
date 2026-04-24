@@ -44,6 +44,9 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
                     )));
         }
 
+        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
+        predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName()));
+
         query.where(predicates.toArray(new Predicate[]{}));
         return entityManager.createQuery(query).getResultList();
     }
