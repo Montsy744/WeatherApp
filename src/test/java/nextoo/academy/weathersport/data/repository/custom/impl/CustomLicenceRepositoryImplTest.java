@@ -130,4 +130,30 @@ class CustomLicenceRepositoryImplTest {
         verify(cb).equal(namePath, "Rugby");
     }
 
+    @Test
+    void findAllByCriteria_shouldAddIndoor_whenIndoorIsPresent() {
+
+        when(cb.between(
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any(),
+                ArgumentMatchers.<Expression<LocalDate>>any()
+        )).thenReturn(predicate);
+        when(cb.not(predicate)).thenReturn(predicate);
+        Path<String> namePath = mock();
+        doReturn(namePath).when(sportJoin).get("name");
+        Path<Boolean> indoorPath = mock();
+        doReturn(indoorPath).when(sportJoin).get("indoor");
+
+        wrapper = new LicenceCriteriaWrapper(
+                false,
+                "Rugby",
+                Optional.of(true),
+                Optional.empty(),
+                List.of(WeatherType.values())
+        );
+
+        repository.findAllByCriteria(wrapper);
+        verify(cb).equal(indoorPath, true);
+    }
+
 }

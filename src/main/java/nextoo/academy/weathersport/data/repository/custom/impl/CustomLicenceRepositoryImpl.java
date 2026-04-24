@@ -24,13 +24,13 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final CriteriaQuery<LicenseeEntity> query = cb.createQuery(LicenseeEntity.class);
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
+        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
 
         List<Predicate> predicates = new ArrayList<>();
 
         predicates.add(getActivePredicate(wrapper,cb,root));
-
-        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
         predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName()));
+
 
         query.where(predicates.toArray(new Predicate[]{}));
         return entityManager.createQuery(query).getResultList();
