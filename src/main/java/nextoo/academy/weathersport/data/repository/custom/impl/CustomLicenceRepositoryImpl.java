@@ -34,6 +34,9 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         if(wrapper.indoor().isPresent()){
             cb.equal(sportJoin.get("indoor"), wrapper.indoor().get());
         }
+        if(wrapper.outdoor().isPresent()){
+            cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get());
+        }
 
         query.where(predicates.toArray(new Predicate[]{}));
         return entityManager.createQuery(query).getResultList();
