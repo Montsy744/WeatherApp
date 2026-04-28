@@ -70,7 +70,10 @@ class CustomLicenceRepositoryImplTest {
                 Optional.empty(),
                 Optional.of(List.of(WeatherType.values()))
         );
-        when(preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()))).thenReturn(preferenceJoin);
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
 
@@ -99,7 +102,10 @@ class CustomLicenceRepositoryImplTest {
                 Optional.empty(),
                 Optional.of(List.of(WeatherType.values()))
         );
-        when(preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()))).thenReturn(preferenceJoin);
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
 
@@ -131,7 +137,10 @@ class CustomLicenceRepositoryImplTest {
                 Optional.empty(),
                 Optional.of(List.of(WeatherType.values()))
         );
-        when(preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()))).thenReturn(preferenceJoin);
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
         verify(cb).equal(namePath, "Rugby");
@@ -158,7 +167,10 @@ class CustomLicenceRepositoryImplTest {
                 Optional.empty(),
                 Optional.of(List.of(WeatherType.values()))
         );
-        when(preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()))).thenReturn(preferenceJoin);
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
         verify(cb).equal(indoorPath, true);

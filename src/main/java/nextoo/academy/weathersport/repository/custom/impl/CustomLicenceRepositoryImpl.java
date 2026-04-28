@@ -40,10 +40,10 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
             predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName().get()));
         }
         if(wrapper.indoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("indoor"), !wrapper.indoor().get()));
+            predicates.add(cb.equal(sportJoin.get("indoor"), wrapper.indoor().get()));
         }
         if(wrapper.outdoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("outdoor"), !wrapper.outdoor().get()));
+            predicates.add(cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get()));
         }
         if (wrapper.weatherTypeList().isPresent()) {
             preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
