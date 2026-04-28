@@ -28,9 +28,9 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final CriteriaQuery<LicenseeEntity> query = cb.createQuery(LicenseeEntity.class);
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
-        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
+        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport");
 
-        List<Predicate> predicates = new ArrayList<>();
+        final List<Predicate> predicates = new ArrayList<>();
 
         if(wrapper.isActive().isPresent()) {
             predicates.add(getActivePredicate(wrapper,cb,root));
@@ -50,8 +50,8 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
             predicates.add(preferenceJoin.get("weatherType").isNotNull());
         }
 
-        query.where(predicates.toArray(new Predicate[]{}));
-        List<LicenseeEntity> result = entityManager.createQuery(query).getResultList();
+        query.where(predicates.toArray(new Predicate[]{})).distinct(true);
+        final List<LicenseeEntity> result = entityManager.createQuery(query).getResultList();
 
         log.info(result.toString());
         return result;
@@ -64,13 +64,13 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
                     root.get("startDateLicense"),
                     root.get("endDateLicense")
             );
-        } else {
-            return cb.not(
-                    cb.between(
-                            cb.literal(LocalDate.now()),
-                            root.get("startDateLicense"),
-                            root.get("endDateLicense")
-                    ));
         }
+        return cb.not(
+                cb.between(
+                        cb.literal(LocalDate.now()),
+                        root.get("startDateLicense"),
+                        root.get("endDateLicense")
+                ));
+
     }
 }
