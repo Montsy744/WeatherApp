@@ -76,12 +76,12 @@ public class SportServiceImpl implements SportService {
 
     @Override
     public SportResponse createSport(final SportRequest request) {
-        final SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
-        request.preferences().forEach(weatherType -> {
+        SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
+        /*request.preferences().forEach(weatherType -> {
             sportEntity.getPreferences().add(PreferenceEntity.create(sportEntity, weatherType));
-        });
+        });*/
 
-        repository.save(sportEntity);
+        sportEntity = repository.save(sportEntity);
         return SportResponse.from(sportEntity);
     }
 
