@@ -45,7 +45,7 @@ public class ExceptionHandlerAdvisor {
     public ResponseEntity<String> handleInvalidFormat(HttpMessageNotReadableException ex) {
         return ResponseEntity
                 .badRequest()
-                .body("Error : " + ex.getMessage());
+                .body(String.format("Error : %s", ex.getMessage()));
     }
 
     @ExceptionHandler({ParsingFailException.class})

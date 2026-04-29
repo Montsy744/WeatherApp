@@ -141,7 +141,7 @@ public class SportServiceImpl implements SportService {
     public SportEntity findSportByRequestOrThrow(final LicenceRequest request) {
         return repository
                 .findByName(request.sportName())
-                .orElseThrow(() -> new NotFoundException("Sport introuvable : " + request.sportName()));
+                .orElseThrow(() -> new NotFoundException(String.format("Sport introuvable : %s", request.sportName())));
     }
 
     private CityWeatherApiResponse.FcstDayDTO getFcstDay(final CityWeatherApiResponse cityWeatherApiResponse, final String date) {

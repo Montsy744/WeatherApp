@@ -24,6 +24,6 @@ public class PersonServiceImpl implements PersonService {
     public PersonEntity findPersonByRequestOrThrow(final LicenceRequest request) {
         return repository
                 .findByFirstNameAndLastName(request.firstname(), request.lastname())
-                .orElseThrow(() -> new NotFoundException("Person introuvable : " + request.firstname() + " " + request.lastname()));
+                .orElseThrow(() -> new NotFoundException(String.format("Person introuvable : %s %s", request.firstname(), request.lastname())));
     }
 }
