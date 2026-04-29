@@ -4,6 +4,9 @@ import nextoo.academy.weathersport.dto.request.LicencePutRequest;
 import nextoo.academy.weathersport.entity.LicenseeEntity;
 import nextoo.academy.weathersport.entity.PersonEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
+import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
+import nextoo.academy.weathersport.enumeration.WeatherType;
+import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.repository.LicenseRepository;
 import nextoo.academy.weathersport.repository.PersonRepository;
 import nextoo.academy.weathersport.repository.SportRepository;
@@ -11,6 +14,8 @@ import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.exception.MultiLicenseesExcpetion;
 import nextoo.academy.weathersport.exception.NotFoundException;
+import nextoo.academy.weathersport.service.database.PersonService;
+import nextoo.academy.weathersport.service.database.SportService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -19,7 +24,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -29,90 +37,108 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class LicenceServiceImplTest {
 
-    @Mock private PersonRepository personRepository;
-    @Mock private SportRepository sportRepository;
-    @Mock private LicenseRepository licenseRepository;
-    @InjectMocks private LicenceServiceImpl licenceService;
 
+    @Mock private LicenseRepository repository;
+    @Mock private SportService sportService;
+    @Mock private PersonService personService;
+    @InjectMocks private LicenceServiceImpl service;
+
+    private SportEntity sport;
+    private PersonEntity person;
+    private LicenseeEntity licensee;
     private LicenceRequest request;
     private LicencePutRequest requestPut;
-    private PersonEntity person;
-    private SportEntity sport;
-    private LicenseeEntity licensee;
 
     @BeforeEach
     void setUp() {
-        request = new LicenceRequest("Alice", "Dupont", "Football",
-                LocalDate.of(2024, 1, 1), LocalDate.of(2024, 12, 31));
-        requestPut = new LicencePutRequest(LocalDate.of(2024, 1, 1), LocalDate.of(2024, 12, 31));
-        person = PersonEntity.create("Alice", "Dupont");
-        sport  = SportEntity.create("Football", true, true, new ArrayList<>());
-        licensee = LicenseeEntity.create(person, sport, request.startDate(), request.endDate());
+        sport = SportEntity.from("Football", true, false, new ArrayList<>());
+        person = PersonEntity.from("Alice", "Dupont");
+        licensee = LicenseeEntity.from(person, sport, LocalDate.now(), LocalDate.now().plusYears(1));
+        request = new LicenceRequest("Alice", "Dupont", "Football", LocalDate.now(), LocalDate.now().plusYears(1));
+        requestPut = new LicencePutRequest(LocalDate.now(), LocalDate.now().plusYears(1));
     }
 
     @Test
-    void createLicence_shouldCreateAndReturnLicense_whenPersonDoesNotExist() {
+    void findAllByCriteria_shouldBuildEmptyWrapper_whenAllParamsAreNull() {
+        service.findAllByCriteria(null, null, null, null, null);
 
-        when(personRepository.findByFirstNameAndLastName("Alice", "Dupont")).thenReturn(Optional.empty());
-        when(personRepository.save(any(PersonEntity.class))).thenReturn(person);
-        when(sportRepository.findByName("Football")).thenReturn(Optional.of(sport));
-        when(licenseRepository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(null);
-        when(licenseRepository.save(any(LicenseeEntity.class))).thenReturn(licensee);
+        verify(repository).findAllByCriteria(new LicenceCriteriaWrapper(
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()
+        ));
+    }
 
-        LicenseResponse response = licenceService.creat(request);
+    @Test
+    void findAllByCriteria_shouldBuildWrapper_whenAllParamsArePresent() {
+        service.findAllByCriteria("true", "Rugby", "true", "false", List.of(WeatherType.SUN));
+
+        verify(repository).findAllByCriteria(new LicenceCriteriaWrapper(
+                Optional.of(true), Optional.of("Rugby"), Optional.of(true), Optional.of(false), Optional.of(List.of(WeatherType.SUN))
+        ));
+    }
+
+    @Test
+    void findAllByCriteria_shouldThrow_whenIsActiveIsNotBoolean() {
+        assertThatThrownBy(() -> service.findAllByCriteria("maybe", null, null, null, null))
+                .isInstanceOf(FalseArgumentException.class);
+    }
+
+    @Test
+    void creat_shouldCreateLicense_whenPersonDoesNotExist() {
+        when(personService.findPersonByRequest(request)).thenReturn(person);
+        when(sportService.findSportByRequestOrThrow(request)).thenReturn(sport);
+        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(null);
+
+        LicenseResponse response = service.creat(request);
 
         assertNotNull(response);
-        verify(personRepository).save(any(PersonEntity.class));
-        verify(licenseRepository).save(any(LicenseeEntity.class));
+        verify(repository).save(any(LicenseeEntity.class));
     }
 
     @Test
-    void createLicence_shouldReuseExistingPerson_whenPersonAlreadyExists() {
-        when(personRepository.findByFirstNameAndLastName("Alice", "Dupont")).thenReturn(Optional.of((person)));
-        when(sportRepository.findByName("Football")).thenReturn(Optional.of(sport));
-        when(licenseRepository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(null);
-        when(licenseRepository.save(any(LicenseeEntity.class))).thenReturn(licensee);
+    void creat_shouldReuseExistingPerson_whenPersonAlreadyExists() {
+        when(personService.findPersonByRequest(request)).thenReturn(person);
+        when(sportService.findSportByRequestOrThrow(request)).thenReturn(sport);
+        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(null);
 
-        licenceService.creat(request);
+        service.creat(request);
 
-        verify(personRepository, never()).save(any());
+        verify(repository).save(any(LicenseeEntity.class));
     }
 
     @Test
-    void createLicence_shouldThrowMultiLicenseesException_whenLicenseAlreadyExists() {
-        when(personRepository.findByFirstNameAndLastName("Alice", "Dupont")).thenReturn(Optional.of(person));
-        when(sportRepository.findByName("Football")).thenReturn(Optional.of(sport));
-        when(licenseRepository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(licensee);
+    void creat_shouldThrow_whenLicenseAlreadyExists() {
+        when(personService.findPersonByRequest(request)).thenReturn(person);
+        when(sportService.findSportByRequestOrThrow(request)).thenReturn(sport);
+        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(licensee);
 
-        assertThrows(MultiLicenseesExcpetion.class, () -> {
-           licenceService.creat(request);
-        });
+        assertThrows(MultiLicenseesExcpetion.class, () -> service.creat(request));
+        verify(repository, never()).save(any());
     }
 
     @Test
-    void updateLicence_shouldUpdateAndReturnLicense_whenPersonAlreadyExist() {
-        when(licenseRepository.findBySportIdAndPersonId(any(Integer.class), any(Integer.class))).thenReturn(licensee);
+    void update_shouldUpdateLicense_whenLicenseExists() {
+        when(repository.findBySportIdAndPersonId(any(), any())).thenReturn(licensee);
 
-        licenceService.update(10, 10, requestPut);
+        LicenseResponse response = service.update(person.getId(), sport.getId(), requestPut);
 
-        verify(licenseRepository).save(any(LicenseeEntity.class));
+        assertNotNull(response);
+        verify(repository).save(licensee);
     }
 
     @Test
-    void updateLicence_shouldThrowNotFoundException_whenNotExist() {
-        when(licenseRepository.findBySportIdAndPersonId(any(Integer.class), any(Integer.class))).thenReturn(null);
+    void update_shouldThrow_whenLicenseNotFound() {
+        when(repository.findBySportIdAndPersonId(any(), any())).thenReturn(null);
 
-        assertThrows(NotFoundException.class, () -> {
-            licenceService.update(10, 10, requestPut);
-        });
+        assertThrows(NotFoundException.class, () -> service.update(10, 10, requestPut));
+        verify(repository, never()).save(any());
     }
 
     @Test
-    void update_shouldThrowNotFoundException_whenPersonOrSportNotExist() {
-        when(licenseRepository.findBySportIdAndPersonId(any(Integer.class), any(Integer.class))).thenReturn(null);
+    void deleteAllLicenceBySport_shouldDeleteAll_whenLicensesExist() {
+        when(repository.findAllBySportIs(sport)).thenReturn(List.of(licensee));
 
-        assertThrows(NotFoundException.class, () -> {
-            licenceService.update(10, 10, requestPut);
-        });
+        service.deleteAllLicenceBySport(sport);
+
+        verify(repository).deleteAll(List.of(licensee));
     }
 }

@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -32,15 +33,14 @@ class CustomLicenceRepositoryImplTest {
     @Mock private CriteriaBuilder cb;
     @Mock private CriteriaQuery<LicenseeEntity> query;
     @Mock private Root<LicenseeEntity> root;
-    @Mock private Predicate predicate;
     @Mock private TypedQuery<LicenseeEntity> typedQuery;
-    @Mock private Expression<LocalDate> localDateExpression;
     @Mock private Join<LicenseeEntity, SportEntity> sportJoin;
     @Mock private Join<SportEntity, PreferenceEntity> preferenceJoin;
 
-    private LicenceCriteriaWrapper wrapper;
-
     @InjectMocks private CustomLicenceRepositoryImpl repository;
+
+    private static final String SPORT_NAME = "Rugby";
+    private static final LicenseeEntity LICENSEE = mock(LicenseeEntity.class);
 
     @BeforeEach
     void setUp() {
@@ -48,35 +48,51 @@ class CustomLicenceRepositoryImplTest {
         when(cb.createQuery(LicenseeEntity.class)).thenReturn(query);
         when(query.from(LicenseeEntity.class)).thenReturn(root);
         when(query.select(root)).thenReturn(query);
+        when(query.where(any(Predicate[].class))).thenReturn(query);
+        when(query.distinct(true)).thenReturn(query);
         when(entityManager.createQuery(query)).thenReturn(typedQuery);
-        when(typedQuery.getResultList()).thenReturn(List.of());
-        when(root.<LicenseeEntity, SportEntity>join("sport", JoinType.INNER)).thenReturn(sportJoin);
-        when(sportJoin.<SportEntity, PreferenceEntity>join("preferences", JoinType.LEFT)).thenReturn(preferenceJoin);
+        when(typedQuery.getResultList()).thenReturn(List.of(LICENSEE));
+        doReturn(sportJoin).when(root).join("sport", JoinType.INNER);
+        doReturn(preferenceJoin).when(sportJoin).join("preferences", JoinType.INNER);
     }
 
-    @Test
-    void findAllByCriteria_shouldAddBetweenPredicate_whenIsActiveTrue() {
-        when(cb.literal(any(LocalDate.class))).thenReturn(localDateExpression);
+    private Predicate mockBetweenPredicate() {
+        Predicate between = mock(Predicate.class);
         when(cb.between(
                 ArgumentMatchers.<Expression<LocalDate>>any(),
                 ArgumentMatchers.<Expression<LocalDate>>any(),
                 ArgumentMatchers.<Expression<LocalDate>>any()
-        )).thenReturn(predicate);
+        )).thenReturn(between);
+        return between;
+    }
 
-        wrapper = new LicenceCriteriaWrapper(
-                Optional.of(true),
-                Optional.of("Rugby"),
-                Optional.empty(),
-                Optional.empty(),
-                Optional.of(List.of(WeatherType.values()))
-        );
+    private void mockWeatherTypePredicate(final List<WeatherType> weatherTypes) {
         Path<Object> weatherTypePath = mock();
         doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
-        Predicate inPredicate = mock();
-        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
+        when(weatherTypePath.in(weatherTypes)).thenReturn(mock(Predicate.class));
+    }
 
-        repository.findAllByCriteria(wrapper);
+    private LicenceCriteriaWrapper baseWrapper(
+            final Optional<Boolean> isActive,
+            final Optional<String> sportName,
+            final Optional<Boolean> indoor,
+            final Optional<Boolean> outdoor,
+            final Optional<List<WeatherType>> weatherTypes
+    ) {
+        return new LicenceCriteriaWrapper(isActive, sportName, indoor, outdoor, weatherTypes);
+    }
 
+    @Test
+    void findAllByCriteria_shouldReturnResults_whenIsActiveTrue() {
+        mockBetweenPredicate();
+
+        final LicenceCriteriaWrapper wrapper = baseWrapper(
+                Optional.of(true), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()
+        );
+
+        final List<LicenseeEntity> result = repository.findAllByCriteria(wrapper);
+
+        assertThat(result).containsExactly(LICENSEE);
         verify(cb).between(
                 ArgumentMatchers.<Expression<LocalDate>>any(),
                 ArgumentMatchers.<Expression<LocalDate>>any(),
@@ -86,126 +102,95 @@ class CustomLicenceRepositoryImplTest {
     }
 
     @Test
-    void findAllByCriteria_shouldAddNotBetweenPredicate_whenIsActiveFalse() {
+    void findAllByCriteria_shouldNegateBetwee_whenIsActiveFalse() {
+        Predicate between = mockBetweenPredicate();
+        when(cb.not(between)).thenReturn(mock(Predicate.class));
 
-        when(cb.between(
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any()
-        )).thenReturn(predicate);
-        when(cb.not(predicate)).thenReturn(predicate);
-
-        wrapper = new LicenceCriteriaWrapper(
-                Optional.of(false),
-                Optional.of("Rugby"),
-                Optional.empty(),
-                Optional.empty(),
-                Optional.of(List.of(WeatherType.values()))
+        final LicenceCriteriaWrapper wrapper = baseWrapper(
+                Optional.of(false), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()
         );
-        Path<Object> weatherTypePath = mock();
-        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
-        Predicate inPredicate = mock();
-        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
-        repository.findAllByCriteria(wrapper);
+        final List<LicenseeEntity> result = repository.findAllByCriteria(wrapper);
 
+        assertThat(result).containsExactly(LICENSEE);
         verify(cb).between(
                 ArgumentMatchers.<Expression<LocalDate>>any(),
                 ArgumentMatchers.<Expression<LocalDate>>any(),
                 ArgumentMatchers.<Expression<LocalDate>>any()
         );
-        verify(cb).not(predicate);
+        verify(cb).not(between);
     }
 
     @Test
-    void findAllByCriteria_shouldAddWithName() {
-
-        when(cb.between(
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any()
-        )).thenReturn(predicate);
-        when(cb.not(predicate)).thenReturn(predicate);
-
+    void findAllByCriteria_shouldFilterBySportName_whenSportNameIsPresent() {
         Path<String> namePath = mock();
         doReturn(namePath).when(sportJoin).get("name");
 
-        wrapper = new LicenceCriteriaWrapper(
-                Optional.of(false),
-                Optional.of("Rugby"),
-                Optional.empty(),
-                Optional.empty(),
-                Optional.of(List.of(WeatherType.values()))
+        final LicenceCriteriaWrapper wrapper = baseWrapper(
+                Optional.empty(), Optional.of(SPORT_NAME), Optional.empty(), Optional.empty(), Optional.empty()
         );
-        Path<Object> weatherTypePath = mock();
-        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
-        Predicate inPredicate = mock();
-        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
-        repository.findAllByCriteria(wrapper);
-        verify(cb).equal(namePath, "Rugby");
+        final List<LicenseeEntity> result = repository.findAllByCriteria(wrapper);
+
+        assertThat(result).containsExactly(LICENSEE);
+        verify(cb).equal(namePath, SPORT_NAME);
     }
 
     @Test
-    void findAllByCriteria_shouldAddIndoor_whenIndoorIsPresent() {
-
-        when(cb.between(
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any()
-        )).thenReturn(predicate);
-        when(cb.not(predicate)).thenReturn(predicate);
-        Path<String> namePath = mock();
-        doReturn(namePath).when(sportJoin).get("name");
+    void findAllByCriteria_shouldFilterByIndoor_whenIndoorIsPresent() {
         Path<Boolean> indoorPath = mock();
         doReturn(indoorPath).when(sportJoin).get("indoor");
 
-        wrapper = new LicenceCriteriaWrapper(
-                Optional.of(false),
-                Optional.of("Rugby"),
-                Optional.of(true),
-                Optional.empty(),
-                Optional.of(List.of(WeatherType.values()))
+        final LicenceCriteriaWrapper wrapper = baseWrapper(
+                Optional.empty(), Optional.empty(), Optional.of(true), Optional.empty(), Optional.empty()
         );
-        Path<Object> weatherTypePath = mock();
-        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
-        Predicate inPredicate = mock();
-        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
-        repository.findAllByCriteria(wrapper);
+        final List<LicenseeEntity> result = repository.findAllByCriteria(wrapper);
+
+        assertThat(result).containsExactly(LICENSEE);
         verify(cb).equal(indoorPath, true);
     }
 
     @Test
-    void findAllByCriteria_shouldAddOutdoor_whenOutdoorIsPresent() {
-
-        when(cb.between(
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any(),
-                ArgumentMatchers.<Expression<LocalDate>>any()
-        )).thenReturn(predicate);
-        when(cb.not(predicate)).thenReturn(predicate);
-        Path<String> namePath = mock();
-        doReturn(namePath).when(sportJoin).get("name");
+    void findAllByCriteria_shouldFilterByOutdoor_whenOutdoorIsPresent() {
         Path<Boolean> outdoorPath = mock();
         doReturn(outdoorPath).when(sportJoin).get("outdoor");
 
-        wrapper = new LicenceCriteriaWrapper(
-                Optional.of(false),
-                Optional.of("Rugby"),
-                Optional.empty(),
-                Optional.of(true),
-                Optional.of(List.of(WeatherType.values()))
+        final LicenceCriteriaWrapper wrapper = baseWrapper(
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.of(true), Optional.empty()
         );
-        Path<Object> weatherTypePath = mock();
-        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
-        Predicate inPredicate = mock();
-        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
-        when(preferenceJoin.on(inPredicate)).thenReturn(preferenceJoin);
+        final List<LicenseeEntity> result = repository.findAllByCriteria(wrapper);
 
-        repository.findAllByCriteria(wrapper);
+        assertThat(result).containsExactly(LICENSEE);
         verify(cb).equal(outdoorPath, true);
     }
 
+    @Test
+    void findAllByCriteria_shouldFilterByWeatherType_whenWeatherTypeListIsPresent() {
+        final List<WeatherType> weatherTypes = List.of(WeatherType.SUN, WeatherType.RAIN);
+        mockWeatherTypePredicate(weatherTypes);
+
+        final LicenceCriteriaWrapper wrapper = baseWrapper(
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.of(weatherTypes)
+        );
+
+        final List<LicenseeEntity> result = repository.findAllByCriteria(wrapper);
+
+        assertThat(result).containsExactly(LICENSEE);
+        verify(preferenceJoin).get("weatherType");
+    }
+
+    @Test
+    void findAllByCriteria_shouldReturnEmpty_whenNoResultsFound() {
+        when(typedQuery.getResultList()).thenReturn(List.of());
+
+        final LicenceCriteriaWrapper wrapper = baseWrapper(
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()
+        );
+
+        final List<LicenseeEntity> result = repository.findAllByCriteria(wrapper);
+
+        assertThat(result).isEmpty();
+    }
 }

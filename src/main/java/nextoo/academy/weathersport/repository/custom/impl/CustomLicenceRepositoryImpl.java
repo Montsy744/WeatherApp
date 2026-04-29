@@ -28,7 +28,7 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
         Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
-        Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.LEFT);
+        Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.INNER);
 
         final List<Predicate> predicates = new ArrayList<>();
 
@@ -45,8 +45,7 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
             predicates.add(cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get()));
         }
         if (wrapper.weatherTypeList().isPresent()) {
-            preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
-            predicates.add(preferenceJoin.get("weatherType").isNotNull());
+            predicates.add(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
         }
 
         query.where(predicates.toArray(new Predicate[]{})).distinct(true);

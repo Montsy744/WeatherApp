@@ -17,7 +17,7 @@ public class PersonServiceImpl implements PersonService {
     public PersonEntity findPersonByRequest(final LicenceRequest request) {
         return repository
                 .findByFirstNameAndLastName(request.firstname(), request.lastname())
-                .orElseGet(() -> repository.save(PersonEntity.create(request.firstname(), request.lastname())));
+                .orElseGet(() -> repository.save(PersonEntity.from(request.firstname(), request.lastname())));
     }
 
 

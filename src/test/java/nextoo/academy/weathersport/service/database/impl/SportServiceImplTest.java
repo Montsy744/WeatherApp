@@ -8,6 +8,7 @@ import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.SportRequest;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.exception.NotFoundException;
+import nextoo.academy.weathersport.service.database.LicenceService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,6 +27,7 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class SportServiceImplTest {
 
+    @Mock private LicenceService licenseService;
     @Mock private SportRepository repository;
     @InjectMocks private SportServiceImpl sportService;
 
@@ -38,7 +40,7 @@ class SportServiceImplTest {
     void setUp() {
         final List<WeatherType> preferences = new ArrayList<>(List.of(WeatherType.values()));
         request = new SportRequest("Rugby", false, true, preferences);
-        sport  = SportEntity.create("Rugby", false, true, new ArrayList<>());
+        sport  = SportEntity.from("Rugby", false, true, new ArrayList<>());
         sport.setId(2);
         preferenceEntity = PreferenceEntity.from(sport, WeatherType.SUN);
     }
@@ -66,8 +68,9 @@ class SportServiceImplTest {
     void deleteSport_shouldDeleteSport_whenExists() {
         when(repository.findById(any(Integer.class))).thenReturn(Optional.of(sport));
 
-        sportService.delete(2);
+        sportService.delete(sport.getId());
 
+        verify(licenseService).deleteAllLicenceBySport(sport);
         verify(repository).deleteById(sport.getId());
     }
 

@@ -1,14 +1,11 @@
 package nextoo.academy.weathersport.service.database.impl;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import nextoo.academy.weathersport.dto.request.LicencePutRequest;
 import nextoo.academy.weathersport.entity.LicenseeEntity;
 import nextoo.academy.weathersport.entity.PersonEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
 import nextoo.academy.weathersport.repository.LicenseRepository;
-import nextoo.academy.weathersport.repository.PersonRepository;
-import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
@@ -44,7 +41,6 @@ public class LicenceServiceImpl implements LicenceService {
                 ObjectUtils.isEmpty(weatherTypeList) ? Optional.empty() : Optional.of(weatherTypeList)
         );
 
-
         return repository.findAllByCriteria(wrapper).stream().map(LicenseResponse::from).toList();
     }
 
@@ -57,7 +53,7 @@ public class LicenceServiceImpl implements LicenceService {
             throw new MultiLicenseesExcpetion(String.format("Licence déjà trouvé pour : %s. Utilisez PUT pour modifier les données. ", request.sportName()));
         }
 
-        final LicenseeEntity licensee =  LicenseeEntity.create(person, sport, request.startDate(), request.endDate());
+        final LicenseeEntity licensee =  LicenseeEntity.from(person, sport, request.startDate(), request.endDate());
         repository.save(licensee);
         return LicenseResponse.from(licensee);
     }

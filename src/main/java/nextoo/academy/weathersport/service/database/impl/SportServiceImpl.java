@@ -1,6 +1,5 @@
 package nextoo.academy.weathersport.service.database.impl;
 
-import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.dto.CityInfoDto;
 import nextoo.academy.weathersport.dto.SportInfoDayDto;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
@@ -118,7 +117,7 @@ public class SportServiceImpl implements SportService {
 
     @Override
     public SportResponse create(final SportRequest request) {
-        final SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
+        final SportEntity sportEntity = SportEntity.from(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
 
         sportEntity.getPreferences().addAll(
                 request.preferences().stream()

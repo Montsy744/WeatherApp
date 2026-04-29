@@ -26,7 +26,7 @@ public class SportEntity {
     @OneToMany(mappedBy = "sport", cascade = CascadeType.ALL, orphanRemoval = true)
     List<PreferenceEntity> preferences;
 
-    public static SportEntity create(final String name, final boolean indoor, final boolean outdoor , final List<PreferenceEntity> preferences) {
+    public static SportEntity from(final String name, final boolean indoor, final boolean outdoor , final List<PreferenceEntity> preferences) {
         final SportEntity sport = new SportEntity();
         sport.name = name;
         sport.indoor = indoor;

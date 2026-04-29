@@ -33,7 +33,7 @@ public class LicenseeEntity {
     private LocalDate endDateLicense;
 
 
-    public static LicenseeEntity create(final PersonEntity person, final SportEntity sport, final LocalDate startDate, final LocalDate endDate) {
+    public static LicenseeEntity from(final PersonEntity person, final SportEntity sport, final LocalDate startDate, final LocalDate endDate) {
 
         final LicenseeEntity licensee = new LicenseeEntity();
         licensee.person = person;
