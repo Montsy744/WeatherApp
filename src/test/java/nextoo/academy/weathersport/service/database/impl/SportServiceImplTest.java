@@ -6,7 +6,6 @@ import nextoo.academy.weathersport.entity.PreferenceEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
 import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.SportRequest;
-import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.exception.NotFoundException;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,7 +40,7 @@ class SportServiceImplTest {
         request = new SportRequest("Rugby", false, true, preferences);
         sport  = SportEntity.create("Rugby", false, true, new ArrayList<>());
         sport.setId(2);
-        preferenceEntity = PreferenceEntity.create(sport, WeatherType.SUN);
+        preferenceEntity = PreferenceEntity.from(sport, WeatherType.SUN);
     }
 
     @Test

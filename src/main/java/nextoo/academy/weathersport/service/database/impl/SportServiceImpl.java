@@ -17,6 +17,7 @@ import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.exception.NotFoundException;
 import nextoo.academy.weathersport.rest.previsionmeteo.ApiWeatherService;
 import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiResponse;
+import nextoo.academy.weathersport.service.database.LicenceService;
 import nextoo.academy.weathersport.service.database.SportService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,7 @@ import java.util.stream.Collectors;
 public class SportServiceImpl implements SportService {
 
     private final ApiWeatherService apiWeatherService;
+    private final LicenceService licenceService;
     private final SportRepository repository;
 
     public List<SportBasicResponse> getAllSports() {
@@ -107,9 +109,8 @@ public class SportServiceImpl implements SportService {
     public SportResponse create(final SportRequest request) {
         final SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
         request.preferences().forEach(weatherType -> {
-            sportEntity.getPreferences().add(PreferenceEntity.create(sportEntity, weatherType));
+            sportEntity.getPreferences().add(PreferenceEntity.from(sportEntity, weatherType));
         });
-
         repository.save(sportEntity);
         return SportResponse.from(sportEntity);
     }
@@ -120,6 +121,7 @@ public class SportServiceImpl implements SportService {
         if(sport.isEmpty()) {
             throw new NotFoundException(String.format(ConstantUtils.SPORT_NOT_FOUND, id));
         }
+        licenceService.deleteAllLicenceBySport(sport.get());
         repository.deleteById(sport.get().getId());
     }
 

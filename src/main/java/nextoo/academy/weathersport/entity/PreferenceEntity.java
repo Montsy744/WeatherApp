@@ -23,7 +23,7 @@ public class PreferenceEntity {
     private SportEntity sport;
 
 
-    public static PreferenceEntity create(final SportEntity sport, final WeatherType weatherType) {
+    public static PreferenceEntity from(final SportEntity sport, final WeatherType weatherType) {
         final PreferenceEntity preferenceEntity = new PreferenceEntity();
         preferenceEntity.setSport(sport);
         preferenceEntity.setWeatherType(weatherType);

@@ -78,6 +78,13 @@ public class LicenceServiceImpl implements LicenceService {
         return LicenseResponse.from(licensee);
     }
 
+    @Override
+    public void deleteAllLicenceBySport(final SportEntity sportEntity) {
+        licenseRepository.deleteAll(
+                licenseRepository.findAllBySportIs(sportEntity)
+        );
+    }
+
     private boolean getBoolean(final String value) {
         if (value.equals("true")) {
             return true;
