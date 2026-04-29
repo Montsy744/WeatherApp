@@ -3,6 +3,7 @@ package nextoo.academy.weathersport.service.database.impl;
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.dto.CityInfoDto;
 import nextoo.academy.weathersport.dto.SportInfoDayDto;
+import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.SportCityWeatherResponse;
 import nextoo.academy.weathersport.dto.response.database.SportInfoHourResponse;
 import nextoo.academy.weathersport.enumeration.InOutdoorType;
@@ -20,6 +21,7 @@ import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiRespons
 import nextoo.academy.weathersport.service.database.LicenceService;
 import nextoo.academy.weathersport.service.database.SportService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
@@ -30,12 +32,21 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class SportServiceImpl implements SportService {
 
     private final ApiWeatherService apiWeatherService;
     private final LicenceService licenceService;
     private final SportRepository repository;
+
+    public SportServiceImpl(
+            final ApiWeatherService apiWeatherService,
+            @Lazy final LicenceService licenceService,
+            final SportRepository repository
+    ) {
+        this.apiWeatherService = apiWeatherService;
+        this.licenceService = licenceService;
+        this.repository = repository;
+    }
 
     public List<SportBasicResponse> getAllSports() {
         final List<SportEntity> sportEntities = repository.findAll();
@@ -108,9 +119,12 @@ public class SportServiceImpl implements SportService {
     @Override
     public SportResponse create(final SportRequest request) {
         final SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
-        request.preferences().forEach(weatherType -> {
-            sportEntity.getPreferences().add(PreferenceEntity.from(sportEntity, weatherType));
-        });
+
+        sportEntity.getPreferences().addAll(
+                request.preferences().stream()
+                        .map(p -> PreferenceEntity.from(sportEntity, p))
+                        .toList()
+        );
         repository.save(sportEntity);
         return SportResponse.from(sportEntity);
     }
@@ -123,6 +137,12 @@ public class SportServiceImpl implements SportService {
         }
         licenceService.deleteAllLicenceBySport(sport.get());
         repository.deleteById(sport.get().getId());
+    }
+
+    public SportEntity findSportByRequestOrThrow(final LicenceRequest request) {
+        return repository
+                .findByName(request.sportName())
+                .orElseThrow(() -> new NotFoundException("Sport introuvable : " + request.sportName()));
     }
 
     private CityWeatherApiResponse.FcstDayDTO getFcstDay(final CityWeatherApiResponse cityWeatherApiResponse, final String date) {

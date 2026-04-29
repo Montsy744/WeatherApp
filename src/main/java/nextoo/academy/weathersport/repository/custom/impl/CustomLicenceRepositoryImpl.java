@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor
-@Slf4j
 public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
 
     private final EntityManager entityManager;
@@ -52,8 +51,6 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
 
         query.where(predicates.toArray(new Predicate[]{})).distinct(true);
         final List<LicenseeEntity> result = entityManager.createQuery(query).getResultList();
-
-        log.info(result.toString());
         return result;
     }
 

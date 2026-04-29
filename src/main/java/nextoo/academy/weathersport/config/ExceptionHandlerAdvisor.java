@@ -45,7 +45,7 @@ public class ExceptionHandlerAdvisor {
     public ResponseEntity<String> handleInvalidFormat(HttpMessageNotReadableException ex) {
         return ResponseEntity
                 .badRequest()
-                .body("Le champ boolean doit être true ou false");
+                .body("Error : " + ex.getMessage());
     }
 
     @ExceptionHandler({ParsingFailException.class})

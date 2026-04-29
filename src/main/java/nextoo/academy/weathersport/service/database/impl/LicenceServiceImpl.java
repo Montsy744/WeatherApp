@@ -2,6 +2,7 @@ package nextoo.academy.weathersport.service.database.impl;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import nextoo.academy.weathersport.dto.request.LicencePutRequest;
 import nextoo.academy.weathersport.entity.LicenseeEntity;
 import nextoo.academy.weathersport.entity.PersonEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
@@ -15,22 +16,23 @@ import nextoo.academy.weathersport.exception.MultiLicenseesExcpetion;
 import nextoo.academy.weathersport.exception.NotFoundException;
 import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.service.database.LicenceService;
+import nextoo.academy.weathersport.service.database.PersonService;
+import nextoo.academy.weathersport.service.database.SportService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
-import java.util.Arrays;
+
 import java.util.List;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
 public class LicenceServiceImpl implements LicenceService {
 
-    private final PersonRepository personRepository;
-    private final SportRepository sportRepository;
-    private final LicenseRepository licenseRepository;
+    private final SportService sportService;
+    private final PersonService personService;
+    private final LicenseRepository repository;
 
     @Override
     public List<LicenseResponse> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final List<WeatherType> weatherTypeList) {
@@ -42,46 +44,43 @@ public class LicenceServiceImpl implements LicenceService {
                 ObjectUtils.isEmpty(weatherTypeList) ? Optional.empty() : Optional.of(weatherTypeList)
         );
 
-        log.info("wrapper: {}", wrapper);
 
-        return licenseRepository.findAllByCriteria(wrapper).stream().map(LicenseResponse::from).toList();
+        return repository.findAllByCriteria(wrapper).stream().map(LicenseResponse::from).toList();
     }
 
-    public LicenseResponse creatLicence(final LicenceRequest request) {
+    public LicenseResponse creat(final LicenceRequest request) {
 
-        final PersonEntity person = findPersonByRequest(request);
-        final SportEntity sport = findSportByRequestOrThrow(request);
+        final PersonEntity person = personService.findPersonByRequest(request);
+        final SportEntity sport = sportService.findSportByRequestOrThrow(request);
 
-        if(!ObjectUtils.isEmpty(licenseRepository.findBySportIdAndPersonId(sport.getId(),person.getId()))) {
-            throw new MultiLicenseesExcpetion("Licence déjà trouvé pour : " + request.sportName() + ". Utilisez PUT pour modifier les données. ");
+        if(!ObjectUtils.isEmpty(repository.findBySportIdAndPersonId(sport.getId(),person.getId()))) {
+            throw new MultiLicenseesExcpetion(String.format("Licence déjà trouvé pour : %s. Utilisez PUT pour modifier les données. ", request.sportName()));
         }
 
         final LicenseeEntity licensee =  LicenseeEntity.create(person, sport, request.startDate(), request.endDate());
-        licenseRepository.save(licensee);
+        repository.save(licensee);
         return LicenseResponse.from(licensee);
     }
 
-    public LicenseResponse updateLicence(final LicenceRequest request) {
-        final PersonEntity person = findPersonByRequestOrThrow(request);
-        final SportEntity sport = findSportByRequestOrThrow(request);
-        final LicenseeEntity licensee = licenseRepository.findBySportIdAndPersonId(sport.getId(), person.getId());
+    public LicenseResponse update(final Integer idPerson, final Integer idSport, final LicencePutRequest request) {
+        final LicenseeEntity licensee = repository.findBySportIdAndPersonId(idSport, idPerson);
 
         if(ObjectUtils.isEmpty(licensee)) {
-            throw new NotFoundException("Licence non trouvé trouvé pour : " + request.sportName() + ". Utilisez POST pour ajouter une donnée. ");
+            throw new NotFoundException(String.format("Licence non trouvé trouvé pour l'id de persone %s et l'id de sport %s. Utilisez POST pour ajouter une donnée. ",  idPerson, idSport));
         } else if(ObjectUtils.isEmpty(request.startDate()) || ObjectUtils.isEmpty(request.endDate())) {
             throw new FalseArgumentException(ConstantUtils.ERROR_TYPE_LICENCE_REQUEST_GIVE);
         }
 
         licensee.setStartDateLicense(request.startDate());
         licensee.setEndDateLicense(request.endDate());
-        licenseRepository.save(licensee);
+        repository.save(licensee);
         return LicenseResponse.from(licensee);
     }
 
     @Override
     public void deleteAllLicenceBySport(final SportEntity sportEntity) {
-        licenseRepository.deleteAll(
-                licenseRepository.findAllBySportIs(sportEntity)
+        repository.deleteAll(
+                repository.findAllBySportIs(sportEntity)
         );
     }
 
@@ -95,22 +94,6 @@ public class LicenceServiceImpl implements LicenceService {
         }
     }
 
-    private PersonEntity findPersonByRequest(final LicenceRequest request) {
-        return personRepository
-                .findByFirstNameAndLastName(request.firstname(), request.lastname())
-                .orElseGet(() -> personRepository.save(PersonEntity.create(request.firstname(), request.lastname())));
-    }
 
-    private SportEntity findSportByRequestOrThrow(final LicenceRequest request) {
-        return sportRepository
-                .findByName(request.sportName())
-                .orElseThrow(() -> new NotFoundException("Sport introuvable : " + request.sportName()));
-    }
-
-    private PersonEntity findPersonByRequestOrThrow(final LicenceRequest request) {
-        return personRepository
-                .findByFirstNameAndLastName(request.firstname(), request.lastname())
-                .orElseThrow(() -> new NotFoundException("Person introuvable : " + request.firstname() + " " + request.lastname()));
-    }
 
 }

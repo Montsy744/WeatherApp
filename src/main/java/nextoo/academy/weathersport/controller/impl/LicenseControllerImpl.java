@@ -2,6 +2,7 @@ package nextoo.academy.weathersport.controller.impl;
 
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.controller.LicenceController;
+import nextoo.academy.weathersport.dto.request.LicencePutRequest;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.enumeration.WeatherType;
@@ -25,11 +26,11 @@ public class LicenseControllerImpl implements LicenceController {
 
     @Override
     public ResponseEntity<LicenseResponse> creat(final LicenceRequest request) {
-        return ResponseEntity.of(Optional.ofNullable(service.creatLicence(request)));
+        return ResponseEntity.of(Optional.ofNullable(service.creat(request)));
     }
 
     @Override
-    public ResponseEntity<LicenseResponse> update(final LicenceRequest request) {
-        return ResponseEntity.of(Optional.ofNullable(service.updateLicence(request)));
+    public ResponseEntity<LicenseResponse> update(final Integer idPersone, final Integer idSport, final LicencePutRequest request) {
+        return ResponseEntity.of(Optional.ofNullable(service.update(idPersone, idSport, request)));
     }
 }

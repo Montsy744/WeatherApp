@@ -1,5 +1,6 @@
 package nextoo.academy.weathersport.controller;
 
+import nextoo.academy.weathersport.dto.request.LicencePutRequest;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.enumeration.WeatherType;
@@ -24,7 +25,11 @@ public interface LicenceController {
     @ResponseStatus(HttpStatus.CREATED)
     ResponseEntity<LicenseResponse> creat(@RequestBody LicenceRequest request);
 
-    @PutMapping
+    @PutMapping("/{idPersone}/{idSport}")
     @ResponseStatus(HttpStatus.CREATED)
-    ResponseEntity<LicenseResponse> update(@RequestBody LicenceRequest request);
+    ResponseEntity<LicenseResponse> update(
+            @PathVariable Integer idPersone,
+            @PathVariable Integer idSport,
+            @RequestBody LicencePutRequest request
+    );
 }
