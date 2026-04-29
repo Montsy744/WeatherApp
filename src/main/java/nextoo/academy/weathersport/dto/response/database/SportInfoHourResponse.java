@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.dto.response.database;
 
 import lombok.Builder;
-import nextoo.academy.weathersport.data.entity.SportEntity;
+import nextoo.academy.weathersport.entity.SportEntity;
 
 import java.util.List;
 

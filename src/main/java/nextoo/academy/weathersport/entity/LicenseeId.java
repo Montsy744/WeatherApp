@@ -1,4 +1,4 @@
-package nextoo.academy.weathersport.data.entity;
+package nextoo.academy.weathersport.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

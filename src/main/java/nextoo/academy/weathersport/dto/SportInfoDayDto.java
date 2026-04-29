@@ -1,7 +1,7 @@
 package nextoo.academy.weathersport.dto;
 
 import lombok.Builder;
-import nextoo.academy.weathersport.data.entity.SportEntity;
+import nextoo.academy.weathersport.entity.SportEntity;
 import nextoo.academy.weathersport.dto.response.database.SportInfoHourResponse;
 import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiResponse;
 import nextoo.academy.weathersport.utils.ConstantUtils;

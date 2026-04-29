@@ -1,29 +1,51 @@
 package nextoo.academy.weathersport.service.database.impl;
 
 import lombok.RequiredArgsConstructor;
-import nextoo.academy.weathersport.data.entity.LicenseeEntity;
-import nextoo.academy.weathersport.data.entity.PersonEntity;
-import nextoo.academy.weathersport.data.entity.SportEntity;
-import nextoo.academy.weathersport.data.repository.LicenseRepository;
-import nextoo.academy.weathersport.data.repository.PersonRepository;
-import nextoo.academy.weathersport.data.repository.SportRepository;
+import lombok.extern.slf4j.Slf4j;
+import nextoo.academy.weathersport.entity.LicenseeEntity;
+import nextoo.academy.weathersport.entity.PersonEntity;
+import nextoo.academy.weathersport.entity.SportEntity;
+import nextoo.academy.weathersport.repository.LicenseRepository;
+import nextoo.academy.weathersport.repository.PersonRepository;
+import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.exception.MultiLicenseesExcpetion;
 import nextoo.academy.weathersport.exception.NotFoundException;
+import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.service.database.LicenceService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
+import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class LicenceServiceImpl implements LicenceService {
 
     private final PersonRepository personRepository;
     private final SportRepository sportRepository;
     private final LicenseRepository licenseRepository;
+
+    @Override
+    public List<LicenseResponse> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final List<WeatherType> weatherTypeList) {
+        final LicenceCriteriaWrapper wrapper = new LicenceCriteriaWrapper(
+                ObjectUtils.isEmpty(isActive) ? Optional.empty() : Optional.of(getBoolean(isActive)),
+                ObjectUtils.isEmpty(sportName) ? Optional.empty() : Optional.of(sportName),
+                ObjectUtils.isEmpty(indoor) ? Optional.empty() : Optional.of(getBoolean(indoor)),
+                ObjectUtils.isEmpty(outdoor) ? Optional.empty() : Optional.of(getBoolean(outdoor)),
+                ObjectUtils.isEmpty(weatherTypeList) ? Optional.empty() : Optional.of(weatherTypeList)
+        );
+
+        log.info("wrapper: {}", wrapper);
+
+        return licenseRepository.findAllByCriteria(wrapper).stream().map(LicenseResponse::from).toList();
+    }
 
     public LicenseResponse creatLicence(final LicenceRequest request) {
 
@@ -54,6 +76,16 @@ public class LicenceServiceImpl implements LicenceService {
         licensee.setEndDateLicense(request.endDate());
         licenseRepository.save(licensee);
         return LicenseResponse.from(licensee);
+    }
+
+    private boolean getBoolean(final String value) {
+        if (value.equals("true")) {
+            return true;
+        } else if (value.equals("false")) {
+            return false;
+        } else {
+            throw new FalseArgumentException(ConstantUtils.ERROR_NOT_BOOLEAN);
+        }
     }
 
     private PersonEntity findPersonByRequest(final LicenceRequest request) {

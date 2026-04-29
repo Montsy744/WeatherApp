@@ -1,9 +1,9 @@
-package nextoo.academy.weathersport.data.entity;
+package nextoo.academy.weathersport.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import nextoo.academy.weathersport.bo.WeatherType;
+import nextoo.academy.weathersport.enumeration.WeatherType;
 
 @Getter
 @Setter
