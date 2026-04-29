@@ -28,7 +28,8 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final CriteriaQuery<LicenseeEntity> query = cb.createQuery(LicenseeEntity.class);
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
-        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport");
+        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
+        Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.LEFT);
 
         final List<Predicate> predicates = new ArrayList<>();
 
@@ -39,13 +40,12 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
             predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName().get()));
         }
         if(wrapper.indoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("indoor"), !wrapper.indoor().get()));
+            predicates.add(cb.equal(sportJoin.get("indoor"), wrapper.indoor().get()));
         }
         if(wrapper.outdoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("outdoor"), !wrapper.outdoor().get()));
+            predicates.add(cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get()));
         }
         if (wrapper.weatherTypeList().isPresent()) {
-            Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.LEFT);
             preferenceJoin.on(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
             predicates.add(preferenceJoin.get("weatherType").isNotNull());
         }

@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
 import nextoo.academy.weathersport.entity.LicenseeEntity;
+import nextoo.academy.weathersport.entity.PreferenceEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
 import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
@@ -17,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,6 +36,7 @@ class CustomLicenceRepositoryImplTest {
     @Mock private TypedQuery<LicenseeEntity> typedQuery;
     @Mock private Expression<LocalDate> localDateExpression;
     @Mock private Join<LicenseeEntity, SportEntity> sportJoin;
+    @Mock private Join<SportEntity, PreferenceEntity> preferenceJoin;
 
     private LicenceCriteriaWrapper wrapper;
 
@@ -48,6 +51,7 @@ class CustomLicenceRepositoryImplTest {
         when(entityManager.createQuery(query)).thenReturn(typedQuery);
         when(typedQuery.getResultList()).thenReturn(List.of());
         when(root.<LicenseeEntity, SportEntity>join("sport", JoinType.INNER)).thenReturn(sportJoin);
+        when(sportJoin.<SportEntity, PreferenceEntity>join("preferences", JoinType.LEFT)).thenReturn(preferenceJoin);
     }
 
     @Test
@@ -60,12 +64,16 @@ class CustomLicenceRepositoryImplTest {
         )).thenReturn(predicate);
 
         wrapper = new LicenceCriteriaWrapper(
-                true,
-                "Rugby",
+                Optional.of(true),
+                Optional.of("Rugby"),
                 Optional.empty(),
                 Optional.empty(),
-                List.of(WeatherType.values())
+                Optional.of(List.of(WeatherType.values()))
         );
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
 
@@ -88,12 +96,16 @@ class CustomLicenceRepositoryImplTest {
         when(cb.not(predicate)).thenReturn(predicate);
 
         wrapper = new LicenceCriteriaWrapper(
-                false,
-                "Rugby",
+                Optional.of(false),
+                Optional.of("Rugby"),
                 Optional.empty(),
                 Optional.empty(),
-                List.of(WeatherType.values())
+                Optional.of(List.of(WeatherType.values()))
         );
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
 
@@ -119,12 +131,16 @@ class CustomLicenceRepositoryImplTest {
         doReturn(namePath).when(sportJoin).get("name");
 
         wrapper = new LicenceCriteriaWrapper(
-                false,
-                "Rugby",
+                Optional.of(false),
+                Optional.of("Rugby"),
                 Optional.empty(),
                 Optional.empty(),
-                List.of(WeatherType.values())
+                Optional.of(List.of(WeatherType.values()))
         );
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
         verify(cb).equal(namePath, "Rugby");
@@ -145,12 +161,16 @@ class CustomLicenceRepositoryImplTest {
         doReturn(indoorPath).when(sportJoin).get("indoor");
 
         wrapper = new LicenceCriteriaWrapper(
-                false,
-                "Rugby",
+                Optional.of(false),
+                Optional.of("Rugby"),
                 Optional.of(true),
                 Optional.empty(),
-                List.of(WeatherType.values())
+                Optional.of(List.of(WeatherType.values()))
         );
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
 
         repository.findAllByCriteria(wrapper);
         verify(cb).equal(indoorPath, true);
@@ -171,12 +191,18 @@ class CustomLicenceRepositoryImplTest {
         doReturn(outdoorPath).when(sportJoin).get("outdoor");
 
         wrapper = new LicenceCriteriaWrapper(
-                false,
-                "Rugby",
+                Optional.of(false),
+                Optional.of("Rugby"),
                 Optional.empty(),
                 Optional.of(true),
-                List.of(WeatherType.values())
+                Optional.of(List.of(WeatherType.values()))
         );
+        Path<Object> weatherTypePath = mock();
+        doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
+        Predicate inPredicate = mock();
+        when(weatherTypePath.in(wrapper.weatherTypeList().get())).thenReturn(inPredicate);
+
+        when(preferenceJoin.on(inPredicate)).thenReturn(preferenceJoin);
 
         repository.findAllByCriteria(wrapper);
         verify(cb).equal(outdoorPath, true);
