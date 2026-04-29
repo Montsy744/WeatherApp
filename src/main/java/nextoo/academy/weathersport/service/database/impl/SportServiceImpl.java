@@ -108,9 +108,9 @@ public class SportServiceImpl implements SportService {
         final SportEntity sportEntity = SportEntity.create(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
         request.preferences().forEach(weatherType -> {
             sportEntity.getPreferences().add(PreferenceEntity.create(sportEntity, weatherType));
-        });
+        });*/
 
-        repository.save(sportEntity);
+        sportEntity = repository.save(sportEntity);
         return SportResponse.from(sportEntity);
     }
 

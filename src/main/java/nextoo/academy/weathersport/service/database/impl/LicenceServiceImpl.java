@@ -50,7 +50,7 @@ public class LicenceServiceImpl implements LicenceService {
     public LicenseResponse creatLicence(final LicenceRequest request) {
 
         final PersonEntity person = findPersonByRequest(request);
-        final SportEntity sport = findSportByRequest(request);
+        final SportEntity sport = findSportByRequestOrThrow(request);
 
         if(!ObjectUtils.isEmpty(licenseRepository.findBySportIdAndPersonId(sport.getId(),person.getId()))) {
             throw new MultiLicenseesExcpetion("Licence déjà trouvé pour : " + request.sportName() + ". Utilisez PUT pour modifier les données. ");
@@ -62,8 +62,8 @@ public class LicenceServiceImpl implements LicenceService {
     }
 
     public LicenseResponse updateLicence(final LicenceRequest request) {
-        final PersonEntity person = findPersonByRequestAndThrow(request);
-        final SportEntity sport = findSportByRequest(request);
+        final PersonEntity person = findPersonByRequestOrThrow(request);
+        final SportEntity sport = findSportByRequestOrThrow(request);
         final LicenseeEntity licensee = licenseRepository.findBySportIdAndPersonId(sport.getId(), person.getId());
 
         if(ObjectUtils.isEmpty(licensee)) {
@@ -94,13 +94,13 @@ public class LicenceServiceImpl implements LicenceService {
                 .orElseGet(() -> personRepository.save(PersonEntity.create(request.firstname(), request.lastname())));
     }
 
-    private SportEntity findSportByRequest(final LicenceRequest request) {
+    private SportEntity findSportByRequestOrThrow(final LicenceRequest request) {
         return sportRepository
                 .findByName(request.sportName())
                 .orElseThrow(() -> new NotFoundException("Sport introuvable : " + request.sportName()));
     }
 
-    private PersonEntity findPersonByRequestAndThrow(final LicenceRequest request) {
+    private PersonEntity findPersonByRequestOrThrow(final LicenceRequest request) {
         return personRepository
                 .findByFirstNameAndLastName(request.firstname(), request.lastname())
                 .orElseThrow(() -> new NotFoundException("Person introuvable : " + request.firstname() + " " + request.lastname()));

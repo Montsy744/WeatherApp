@@ -41,6 +41,7 @@ public interface SportController {
     );
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     ResponseEntity<SportResponse> createSport(@RequestBody final SportRequest request);
 
     @DeleteMapping("/{name}")

@@ -20,8 +20,10 @@ public interface LicenceController {
     );
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     ResponseEntity<LicenseResponse> creat(@RequestBody LicenceRequest request);
 
     @PutMapping
+    @ResponseStatus(HttpStatus.CREATED)
     ResponseEntity<LicenseResponse> update(@RequestBody LicenceRequest request);
 }
