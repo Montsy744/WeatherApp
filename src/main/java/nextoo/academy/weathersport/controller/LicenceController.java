@@ -3,6 +3,7 @@ package nextoo.academy.weathersport.controller;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.enumeration.WeatherType;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

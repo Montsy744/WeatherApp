@@ -7,6 +7,7 @@ import nextoo.academy.weathersport.dto.response.database.SportInfoHourResponse;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import nextoo.academy.weathersport.enumeration.InOutdoorType;
 import nextoo.academy.weathersport.enumeration.WeatherType;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
