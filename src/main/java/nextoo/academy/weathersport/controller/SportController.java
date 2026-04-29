@@ -45,6 +45,6 @@ public interface SportController {
     @ResponseStatus(HttpStatus.CREATED)
     ResponseEntity<SportResponse> createSport(@RequestBody final SportRequest request);
 
-    @DeleteMapping("/{name}")
-    ResponseEntity<SportResponse> deleteSport(@PathVariable final String name);
+    @DeleteMapping("/{id}")
+    ResponseEntity<SportResponse> deleteSport(@PathVariable final Integer id);
 }

@@ -26,7 +26,7 @@ public class ConstantUtils {
                     """;
     public final static String ERROR_NOT_BOOLEAN = "Erreur dans les valeurs fournis veuillez entrez un boolean pour les pramètres isActive, indoor et outdoor. Pour rappel un bollean s'écrit true ou false. Seul isActive est obligatoire";
     public final static String HOUR_NOT_FOUND = "L'heure %s n'a pas été trouvé dans nos server. utilisez le format : 0H00";
-    public final static String SPORT_NOT_FOUND = "Le sport %s n'existe pas dans la BDD";
+    public final static String SPORT_NOT_FOUND = "Le sport avec l'id %s n'existe pas dans la BDD";
     public final static DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     public static final DateTimeFormatter HOUR_FORMATTER = DateTimeFormatter.ofPattern("H'H'mm");
 }

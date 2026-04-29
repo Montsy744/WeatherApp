@@ -18,5 +18,5 @@ public interface SportService {
     SportCityWeatherResponse getByCityNameDate(final String cityName, final String date);
     SportInfoHourResponse getByCityNameHour(final String cityName, final String date, final String hour);
     SportResponse create(final SportRequest request);
-    SportResponse delete(final String name);
+    void delete(final Integer id);
 }

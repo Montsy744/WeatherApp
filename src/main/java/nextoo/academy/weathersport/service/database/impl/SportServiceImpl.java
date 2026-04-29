@@ -115,13 +115,12 @@ public class SportServiceImpl implements SportService {
     }
 
     @Override
-    public SportResponse delete(final String name) {
-        final Optional<SportEntity> sport = repository.findByName(name);
+    public void delete(final Integer id) {
+        final Optional<SportEntity> sport = repository.findById(id);
         if(sport.isEmpty()) {
-            throw new NotFoundException(String.format(ConstantUtils.SPORT_NOT_FOUND, name));
+            throw new NotFoundException(String.format(ConstantUtils.SPORT_NOT_FOUND, id));
         }
         repository.deleteById(sport.get().getId());
-        return SportResponse.from(sport.get());
     }
 
     private CityWeatherApiResponse.FcstDayDTO getFcstDay(final CityWeatherApiResponse cityWeatherApiResponse, final String date) {

@@ -65,19 +65,18 @@ class SportServiceImplTest {
 
     @Test
     void deleteSport_shouldDeleteSport_whenExists() {
-        when(repository.findByName("Rugby")).thenReturn(Optional.of(sport));
+        when(repository.findById(any(Integer.class))).thenReturn(Optional.of(sport));
 
-        SportResponse result = sportService.delete("Rugby");
+        sportService.delete(2);
 
         verify(repository).deleteById(sport.getId());
-        assertThat(result.name()).isEqualTo("Rugby");
     }
 
     @Test
     void deleteSport_shouldThrow_NotFoundException_whenDoesNotExist() {
-        when(repository.findByName("Rugby")).thenReturn(Optional.empty());
+        when(repository.findById(any(Integer.class))).thenReturn(Optional.empty());
 
-        assertThrows(NotFoundException.class, () -> sportService.delete("Rugby"));
+        assertThrows(NotFoundException.class, () -> sportService.delete(2));
 
         verify(repository, never()).deleteById(anyInt());
     }

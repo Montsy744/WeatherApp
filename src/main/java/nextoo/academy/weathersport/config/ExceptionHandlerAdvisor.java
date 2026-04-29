@@ -5,6 +5,7 @@ import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
@@ -38,6 +39,13 @@ public class ExceptionHandlerAdvisor {
     public ResponseEntity<Object> handleCityNameDataException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<String> handleInvalidFormat(HttpMessageNotReadableException ex) {
+        return ResponseEntity
+                .badRequest()
+                .body("Le champ boolean doit être true ou false");
     }
 
     @ExceptionHandler({ParsingFailException.class})

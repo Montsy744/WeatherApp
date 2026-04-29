@@ -56,8 +56,8 @@ public class SportControllerImpl implements SportController {
     }
 
     @Override
-    public ResponseEntity<SportResponse> deleteSport(final String name) {
-        service.delete(name);
+    public ResponseEntity<SportResponse> deleteSport(Integer id) {
+        service.delete(id);
         return ResponseEntity.noContent().build();
     }
 }
