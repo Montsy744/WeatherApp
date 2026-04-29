@@ -48,6 +48,12 @@ public class ExceptionHandlerAdvisor {
                 .body(String.format("Error : %s", ex.getMessage()));
     }
 
+    @ExceptionHandler({ConflictException.class})
+    public ResponseEntity<Object> handleConflictException(final Exception ex, final WebRequest request){
+        log.error(ex.getMessage(), ex);
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler({ParsingFailException.class})
     public ResponseEntity<Object> handleNotIntegerException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);

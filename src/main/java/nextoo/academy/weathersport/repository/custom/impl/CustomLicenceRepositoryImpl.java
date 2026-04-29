@@ -27,8 +27,7 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final CriteriaQuery<LicenseeEntity> query = cb.createQuery(LicenseeEntity.class);
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
-        Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
-        Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.INNER);
+        final Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
 
         final List<Predicate> predicates = new ArrayList<>();
 
@@ -45,12 +44,12 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
             predicates.add(cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get()));
         }
         if (wrapper.weatherTypeList().isPresent()) {
+            final Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.INNER);
             predicates.add(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
         }
 
-        query.where(predicates.toArray(new Predicate[]{})).distinct(true);
-        final List<LicenseeEntity> result = entityManager.createQuery(query).getResultList();
-        return result;
+        query.where(predicates.toArray(new Predicate[0])).distinct(true);
+        return entityManager.createQuery(query).getResultList();
     }
 
     public Predicate getActivePredicate(final LicenceCriteriaWrapper wrapper, final CriteriaBuilder cb, final Root<LicenseeEntity> root) {

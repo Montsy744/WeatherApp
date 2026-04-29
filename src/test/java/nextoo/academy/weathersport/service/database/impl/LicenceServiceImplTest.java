@@ -8,11 +8,9 @@ import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
 import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.exception.FalseArgumentException;
 import nextoo.academy.weathersport.repository.LicenseRepository;
-import nextoo.academy.weathersport.repository.PersonRepository;
-import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
-import nextoo.academy.weathersport.exception.MultiLicenseesExcpetion;
+import nextoo.academy.weathersport.exception.ConflictException;
 import nextoo.academy.weathersport.exception.NotFoundException;
 import nextoo.academy.weathersport.service.database.PersonService;
 import nextoo.academy.weathersport.service.database.SportService;
@@ -86,7 +84,8 @@ class LicenceServiceImplTest {
     void creat_shouldCreateLicense_whenPersonDoesNotExist() {
         when(personService.findPersonByRequest(request)).thenReturn(person);
         when(sportService.findSportByRequestOrThrow(request)).thenReturn(sport);
-        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(null);
+        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(Optional.empty());
+        when(repository.save(any(LicenseeEntity.class))).thenReturn(licensee);
 
         LicenseResponse response = service.creat(request);
 
@@ -98,7 +97,8 @@ class LicenceServiceImplTest {
     void creat_shouldReuseExistingPerson_whenPersonAlreadyExists() {
         when(personService.findPersonByRequest(request)).thenReturn(person);
         when(sportService.findSportByRequestOrThrow(request)).thenReturn(sport);
-        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(null);
+        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(Optional.empty()); // null -> Optional.empty()
+        when(repository.save(any(LicenseeEntity.class))).thenReturn(licensee);
 
         service.creat(request);
 
@@ -109,15 +109,16 @@ class LicenceServiceImplTest {
     void creat_shouldThrow_whenLicenseAlreadyExists() {
         when(personService.findPersonByRequest(request)).thenReturn(person);
         when(sportService.findSportByRequestOrThrow(request)).thenReturn(sport);
-        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(licensee);
+        when(repository.findBySportIdAndPersonId(sport.getId(), person.getId())).thenReturn(Optional.of(licensee));
 
-        assertThrows(MultiLicenseesExcpetion.class, () -> service.creat(request));
+        assertThrows(ConflictException.class, () -> service.creat(request));
         verify(repository, never()).save(any());
     }
 
     @Test
     void update_shouldUpdateLicense_whenLicenseExists() {
-        when(repository.findBySportIdAndPersonId(any(), any())).thenReturn(licensee);
+        when(repository.findBySportIdAndPersonId(any(), any())).thenReturn(Optional.of(licensee));
+        when(repository.save(licensee)).thenReturn(licensee); // ligne manquante
 
         LicenseResponse response = service.update(person.getId(), sport.getId(), requestPut);
 
@@ -127,7 +128,7 @@ class LicenceServiceImplTest {
 
     @Test
     void update_shouldThrow_whenLicenseNotFound() {
-        when(repository.findBySportIdAndPersonId(any(), any())).thenReturn(null);
+        when(repository.findBySportIdAndPersonId(any(), any())).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> service.update(10, 10, requestPut));
         verify(repository, never()).save(any());
@@ -135,10 +136,8 @@ class LicenceServiceImplTest {
 
     @Test
     void deleteAllLicenceBySport_shouldDeleteAll_whenLicensesExist() {
-        when(repository.findAllBySportIs(sport)).thenReturn(List.of(licensee));
-
         service.deleteAllLicenceBySport(sport);
 
-        verify(repository).deleteAll(List.of(licensee));
+        verify(repository).deleteAllBySportIs(sport);
     }
 }

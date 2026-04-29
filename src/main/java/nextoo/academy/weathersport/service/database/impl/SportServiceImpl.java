@@ -1,5 +1,6 @@
 package nextoo.academy.weathersport.service.database.impl;
 
+import jakarta.transaction.Transactional;
 import nextoo.academy.weathersport.dto.CityInfoDto;
 import nextoo.academy.weathersport.dto.SportInfoDayDto;
 import nextoo.academy.weathersport.dto.request.LicenceRequest;
@@ -116,6 +117,7 @@ public class SportServiceImpl implements SportService {
 
 
     @Override
+    @Transactional
     public SportResponse create(final SportRequest request) {
         final SportEntity sportEntity = SportEntity.from(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
 
@@ -129,6 +131,7 @@ public class SportServiceImpl implements SportService {
     }
 
     @Override
+    @Transactional
     public void delete(final Integer id) {
         final Optional<SportEntity> sport = repository.findById(id);
         if(sport.isEmpty()) {

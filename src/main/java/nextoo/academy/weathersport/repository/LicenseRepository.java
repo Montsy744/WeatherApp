@@ -8,9 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface LicenseRepository extends JpaRepository<LicenseeEntity, LicenseeId>, CustomLicenceRepository {
-    LicenseeEntity findBySportIdAndPersonId(final Integer sportId, final Integer personId);
-
+    Optional<LicenseeEntity> findBySportIdAndPersonId(final Integer sportId, final Integer personId);
     List<LicenseeEntity> findAllBySportIs(final SportEntity sport);
+    void deleteAllBySportIs(final SportEntity sport);
 }

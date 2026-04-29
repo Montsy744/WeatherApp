@@ -53,7 +53,6 @@ class CustomLicenceRepositoryImplTest {
         when(entityManager.createQuery(query)).thenReturn(typedQuery);
         when(typedQuery.getResultList()).thenReturn(List.of(LICENSEE));
         doReturn(sportJoin).when(root).join("sport", JoinType.INNER);
-        doReturn(preferenceJoin).when(sportJoin).join("preferences", JoinType.INNER);
     }
 
     private Predicate mockBetweenPredicate() {
@@ -67,6 +66,7 @@ class CustomLicenceRepositoryImplTest {
     }
 
     private void mockWeatherTypePredicate(final List<WeatherType> weatherTypes) {
+        doReturn(preferenceJoin).when(sportJoin).join("preferences", JoinType.INNER);
         Path<Object> weatherTypePath = mock();
         doReturn(weatherTypePath).when(preferenceJoin).get("weatherType");
         when(weatherTypePath.in(weatherTypes)).thenReturn(mock(Predicate.class));
@@ -184,7 +184,6 @@ class CustomLicenceRepositoryImplTest {
     @Test
     void findAllByCriteria_shouldReturnEmpty_whenNoResultsFound() {
         when(typedQuery.getResultList()).thenReturn(List.of());
-
         final LicenceCriteriaWrapper wrapper = baseWrapper(
                 Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()
         );
