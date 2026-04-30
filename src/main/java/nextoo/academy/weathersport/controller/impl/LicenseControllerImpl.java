@@ -20,6 +20,11 @@ public class LicenseControllerImpl implements LicenceController {
     private final LicenceServiceImpl service;
 
     @Override
+    public ResponseEntity<List<LicenseResponse>> getLicences() {
+        return ResponseEntity.of(Optional.ofNullable(service.findAll()));
+    }
+
+    @Override
     public ResponseEntity<List<LicenseResponse>> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final List<WeatherType> weatherTypeList) {
         return ResponseEntity.of(Optional.ofNullable(service.findAllByCriteria(isActive, sportName, outdoor, indoor, weatherTypeList)));
     }

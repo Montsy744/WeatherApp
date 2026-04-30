@@ -2,14 +2,13 @@ package nextoo.academy.weathersport.rest.previsionmeteo.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public record CityWeatherApiResponse(
         @JsonProperty("city_info") CityInfoDTO cityInfo,
-        @JsonProperty("current_condition") CurrentConditionDTO currentCondition,
+        @JsonProperty("current_condition") CurrentConditionApiDto currentCondition,
         @JsonProperty("fcst_day_0") FcstDayDTO fcstDay0,
         @JsonProperty("fcst_day_1") FcstDayDTO fcstDay1,
         @JsonProperty("fcst_day_2") FcstDayDTO fcstDay2,
@@ -24,19 +23,19 @@ public record CityWeatherApiResponse(
             String sunset
     ) {}
 
-    public record CurrentConditionDTO(
+    public record CurrentConditionApiDto(
             String date,
-            LocalTime hour,
-            Integer tmp,
-            Integer wnd_spd,
-            Integer wnd_gust,
-            String wnd_dir,
-            Double pressure,
-            Integer humidity,
+            String hour,
+            int tmp,
+            @JsonProperty("wnd_spd") int wndSpd,
+            @JsonProperty("wnd_gust") int wndGust,
+            @JsonProperty("wnd_dir") String wndDir,
+            double pressure,
+            int humidity,
             String condition,
-            String condition_key,
+            @JsonProperty("condition_key") String conditionKey,
             String icon,
-            String icon_big
+            @JsonProperty("icon_big") String iconBig
     ) {}
 
     public record FcstDayDTO(

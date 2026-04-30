@@ -32,6 +32,12 @@ public class LicenceServiceImpl implements LicenceService {
     private final PersonService personService;
     private final LicenseRepository repository;
 
+
+    @Override
+    public List<LicenseResponse> findAll() {
+        return repository.findAll().stream().map(LicenseResponse::from).toList();
+    }
+
     @Override
     public List<LicenseResponse> findAllByCriteria(final String isActive, final String sportName, final String indoor, final String outdoor, final List<WeatherType> weatherTypeList) {
         final LicenceCriteriaWrapper wrapper = new LicenceCriteriaWrapper(

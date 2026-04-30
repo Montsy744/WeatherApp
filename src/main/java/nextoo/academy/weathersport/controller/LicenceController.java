@@ -12,6 +12,9 @@ import java.util.List;
 
 @RequestMapping("/licensees")
 public interface LicenceController {
+    @GetMapping("/")
+    ResponseEntity<List<LicenseResponse>> getLicences();
+
     @GetMapping("/criteria")
     ResponseEntity<List<LicenseResponse>> findAllByCriteria(
             @RequestParam(required = false) final String isActive,

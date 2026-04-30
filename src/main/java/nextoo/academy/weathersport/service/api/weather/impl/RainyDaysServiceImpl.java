@@ -1,6 +1,7 @@
 package nextoo.academy.weathersport.service.api.weather.impl;
 
 import lombok.RequiredArgsConstructor;
+import nextoo.academy.weathersport.dto.CurrentConditionDto;
 import nextoo.academy.weathersport.rest.previsionmeteo.ApiWeatherService;
 import nextoo.academy.weathersport.rest.previsionmeteo.dto.CityWeatherApiResponse;
 
@@ -26,6 +27,7 @@ public class RainyDaysServiceImpl implements RainyDaysService {
         final CityWeatherApiResponse cityWeatherApiResponse = weatherApiService.getApiData(cityName);
         return new CityWeatherResponse(
                 getCityInfo(cityWeatherApiResponse),
+                getCurrentCondition(cityWeatherApiResponse),
                 getDayRainyInfo(cityWeatherApiResponse)
         );
     }
@@ -34,12 +36,16 @@ public class RainyDaysServiceImpl implements RainyDaysService {
         final CityWeatherApiResponse cityWeatherApiResponse = weatherApiService.getApiData(data.getCityName());
         return new CityWeatherResponse(
                 getCityInfo(cityWeatherApiResponse),
+                getCurrentCondition(cityWeatherApiResponse),
                 getDayRainyInfo(cityWeatherApiResponse)
         );
     }
 
     private CityInfoDto getCityInfo(final CityWeatherApiResponse cityWeatherApiResponse) {
         return CityInfoDto.from(cityWeatherApiResponse.cityInfo());
+    }
+    private CurrentConditionDto getCurrentCondition(final CityWeatherApiResponse cityWeatherApiResponse) {
+        return CurrentConditionDto.from(cityWeatherApiResponse.currentCondition());
     }
 
     private Map<String, DayInfoResponse> getDayRainyInfo(final CityWeatherApiResponse cityWeatherApiResponse) {
