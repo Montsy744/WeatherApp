@@ -3,10 +3,10 @@ package nextoo.academy.weathersport.controller.impl;
 import lombok.RequiredArgsConstructor;
 import nextoo.academy.weathersport.dto.response.api.weather.DayInfoResponse;
 import nextoo.academy.weathersport.dto.response.api.weather.HumidityResponse;
-import nextoo.academy.weathersport.service.api.weather.impl.HotDayServiceImpl;
-import nextoo.academy.weathersport.service.api.weather.impl.HumidityServiceImpl;
-import nextoo.academy.weathersport.service.api.weather.impl.RainyDaysServiceImpl;
-import nextoo.academy.weathersport.service.api.weather.impl.WeatherServiceImpl;
+import nextoo.academy.weathersport.service.api.weather.HotDayService;
+import nextoo.academy.weathersport.service.api.weather.HumidityService;
+import nextoo.academy.weathersport.service.api.weather.RainyDaysService;
+import nextoo.academy.weathersport.service.api.weather.WeatherService;
 import nextoo.academy.weathersport.controller.WeatherController;
 import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherResponse;
 import org.springframework.http.ResponseEntity;
@@ -19,10 +19,10 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class WeatherControllerImpl implements WeatherController {
 
-    private final WeatherServiceImpl weatherServiceImpl;
-    private final RainyDaysServiceImpl rainyDaysServiceImpl;
-    private final HumidityServiceImpl humidityServiceImpl;
-    private final HotDayServiceImpl hotDayService;
+    private final WeatherService weatherServiceImpl;
+    private final RainyDaysService rainyDaysServiceImpl;
+    private final HumidityService humidityServiceImpl;
+    private final HotDayService hotDayService;
 
     public ResponseEntity<CityWeatherResponse> getByCityName(@PathVariable final String cityName) {
         return ResponseEntity.of(Optional.ofNullable(weatherServiceImpl.getWeatherResponse(cityName)));

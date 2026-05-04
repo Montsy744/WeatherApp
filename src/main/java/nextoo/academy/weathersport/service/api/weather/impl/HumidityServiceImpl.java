@@ -7,6 +7,7 @@ import nextoo.academy.weathersport.config.Data;
 import nextoo.academy.weathersport.dto.response.api.weather.DayInfoResponse;
 import nextoo.academy.weathersport.dto.response.api.weather.HumidityResponse;
 import nextoo.academy.weathersport.exception.AvgCalculeException;
+import nextoo.academy.weathersport.service.api.weather.HumidityService;
 import nextoo.academy.weathersport.utils.ConstantUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
@@ -17,7 +18,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class HumidityServiceImpl {
+public class HumidityServiceImpl implements HumidityService {
 
     private final ApiWeatherService service;
     private final Data data;

@@ -119,6 +119,10 @@ public class SportServiceImpl implements SportService {
     @Override
     @Transactional
     public SportResponse create(final SportRequest request) {
+
+        if(repository.findByName(request.name()).isPresent()) {
+            throw new IllegalArgumentException("Ce sport existe déjà");
+        }
         final SportEntity sportEntity = SportEntity.from(request.name(), request.indoor(), request.outdoor(), new ArrayList<>());
 
         sportEntity.getPreferences().addAll(

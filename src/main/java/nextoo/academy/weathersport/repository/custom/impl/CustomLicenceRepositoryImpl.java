@@ -27,7 +27,11 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final CriteriaQuery<LicenseeEntity> query = cb.createQuery(LicenseeEntity.class);
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
-        final Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
+        Join<LicenseeEntity, SportEntity> sportJoin = null;
+
+        if(wrapper.sportName().isPresent() || wrapper.indoor().isPresent() || wrapper.outdoor().isPresent() || wrapper.weatherTypeList().isPresent()) {
+            sportJoin = root.join("sport", JoinType.INNER);
+        }
 
         final List<Predicate> predicates = new ArrayList<>();
 
