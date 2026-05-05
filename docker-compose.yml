@@ -3,7 +3,7 @@ services:
     image: "weather_sport_api:latest"
     build:
       context: .
-    working_dir: /weather_app
+    working_dir: /weather_app/backend
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://WeatherBDD:5432/postgres
       - SPRING_DATASOURCE_USERNAME=postgres
