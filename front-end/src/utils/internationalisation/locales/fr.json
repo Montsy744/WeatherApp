@@ -1,0 +1,92 @@
+{
+  "header": {
+    "subtitle": "Sports license management"
+  },
+  "Search-Form": {
+    "select": {
+      "label": {
+        "status": "Status de licence",
+        "sport": "Sport"
+      },
+      "placeholder" : "-- Votre choix --",
+      "status":{
+        "actif": "Actif",
+        "inactif": "Inactif"
+      }
+    },
+    "check":{
+      "title": "Terrain",
+      "indoor": "Intérieure",
+      "outdoor": "Extérieure"
+    },
+    "btn": {
+      "search": "Rechercher",
+      "load": "Chargement..."
+    }
+  },
+  "weather": {
+    "sun": "Soleil",
+    "rain": "Pluie",
+    "wind": "Vent",
+    "snow": "Neige"
+  },
+  "licence": {
+    "action": {
+      "nbLicence": "Licences",
+      "nbValid": "Valides",
+      "nbExp": "Expirées",
+      "btn": {
+        "stop": "Arréter les modifications",
+        "start": "Modifier les licences"
+      }
+    },
+    "table": {
+      "name": "Nom",
+      "firstname": "Prénom",
+      "sport": "Sport",
+      "status": "Status de licence",
+      "dateEnd": "Date fin de licence"
+    },
+    "form": {
+      "title": {
+        "update": "Modifier la licence",
+        "creat": "Créer une licence"
+      },
+      "name": "Nom",
+      "firstname": "Prénom",
+      "validity": {
+        "start": "Début de validité",
+        "end": "Fin de validité"
+      },
+      "btn": "Enregistrer",
+      "success": "Nouvelle licence créé avec succès"
+    },
+    "error": {
+      "firstname": "Le prénom de la personne ne peut être null ni supérieure a 30 caractères",
+      "name": "Le nom de la personne ne peut être null ni supérieure a 30 caractères",
+      "sport": "Veuilez choisir un sport",
+      "date": {
+        "start": "La date de début est obligatoire.",
+        "end": "La date de fin est obligatoire.",
+        "order": "La date de début doit être avant la date de fin."
+      },
+      "exist": "Cette licence existe déjà dans la base."
+    }
+  },
+  "sport": {
+    "form": {
+      "title": "Nouveau Sport",
+      "sport": "Nom du sport",
+      "indoor": "Intérieure",
+      "outdoor": "Extérieure",
+      "btn": "Enregistrer",
+      "success": "Nouveau sport créé avec succès"
+    },
+    "error": {
+      "inoutdoor": "Au moins un des champs Indoor et outdoor doit être coché.",
+      "name": "Le nom du sport doit être inférieure a 30 caractères et supérieure a 0 caractère.",
+      "weather": "Au moin un temps doit être séléctioné.",
+      "exist": "Ce Sport éxiste déjà dans la base."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background-body-color: #0f1410;
+    --bg-header: linear-gradient(135deg, #1a3a2a 0%, #2d6a4f 60%, #1b4332 100%);
+    --bg-surface:         #1a1f1b;
+    --bg-card:            #1f2620;
+    --bg-header-table:    #252c26;
+    --bg-input:           #252c26;
+
+    --text-color:  #e8ede9;
+    --text-secondary: #7a9180;
+    --text-muted: #4d6355;
+    --text-primary:       #e8ede9;
+
+    --border-color:       rgba(255,255,255,0.07);
+    --border-hover:       rgba(255,255,255,0.14);
+
+    --green-main:         #2d6a4f;
+    --green-hover:        #245a41;
+    --green-glow:         rgba(45, 106, 79, 0.35);
+
+    --badge-ok-bg:        rgba(6, 95, 70, 0.25);
+    --badge-ok-text:      #6ee7b7;
+    --badge-ok-border:    rgba(110, 231, 183, 0.2);
+
+    --badge-ko-bg:        rgba(153, 27, 27, 0.25);
+    --badge-ko-text:      #fca5a5;
+    --badge-ko-border:    rgba(252, 165, 165, 0.2);
+
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background-color: var(--background-body-color);
+}

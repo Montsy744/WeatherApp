@@ -1,0 +1,92 @@
+{
+  "header": {
+    "subtitle": "Sports license management"
+  },
+  "Search-Form": {
+    "select": {
+      "label": {
+        "status": "License status",
+        "sport": "Sport"
+      },
+      "placeholder": "-- Your choice --",
+      "status": {
+        "actif": "Active",
+        "inactif": "Inactive"
+      }
+    },
+    "check": {
+      "title": "Field",
+      "indoor": "Indoor",
+      "outdoor": "Outdoor"
+    },
+    "btn": {
+      "search": "Search",
+      "load": "Loading..."
+    }
+  },
+  "weather": {
+    "sun": "Sun",
+    "rain": "Rain",
+    "wind": "Wind",
+    "snow": "Snow"
+  },
+  "licence": {
+    "action": {
+      "nbLicence": "Licenses",
+      "nbValid": "Valid",
+      "nbExp": "Expired",
+      "btn": {
+        "stop": "Stop editing",
+        "start": "Edit licenses"
+      }
+    },
+    "table": {
+      "name": "Last name",
+      "firstname": "First name",
+      "sport": "Sport",
+      "status": "License status",
+      "dateEnd": "End date"
+    },
+    "form": {
+      "title": {
+        "update": "Edit license",
+        "creat": "Create a license"
+      },
+      "name": "Last name",
+      "firstname": "First name",
+      "validity": {
+        "start": "Start date",
+        "end": "End date"
+      },
+      "btn": "Save",
+      "succes": "New license successfully created"
+    },
+    "error": {
+      "firstname": "First name cannot be empty or longer than 30 characters",
+      "name": "Last name cannot be empty or longer than 30 characters",
+      "sport": "Please select a sport",
+      "date": {
+        "start": "Start date is required.",
+        "end": "End date is required.",
+        "order": "Start date must be before the end date."
+      },
+      "exist": "This license already exists in the database."
+    }
+  },
+  "sport": {
+    "form": {
+      "title": "New sport",
+      "sport": "Sport name",
+      "indoor": "Indoor",
+      "outdoor": "Outdoor",
+      "btn": "Save",
+      "succes": "New sport successfully created"
+    },
+    "error": {
+      "inoutdoor": "At least one of Indoor or Outdoor must be selected.",
+      "name": "Sport name must be between 1 and 30 characters.",
+      "weather": "At least one weather condition must be selected.",
+      "exist": "This sport already exists in the database."
+    }
+  }
+}
