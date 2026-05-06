@@ -46,7 +46,7 @@
 
 <script setup>
 import SportSelect from '@/components/SportSelect.vue'
-import { ref, computed, onMounted } from 'vue'
+import { ref, watch } from 'vue'
 import { checkDataNewLicence } from '@/utils/validators/CheckDataNewLicence.js'
 import FormNotification from '@/components/FormNotification.vue'
 import { postNewLicence } from '@/api/ApiPostLicence.js'
@@ -62,18 +62,28 @@ const dateEnd = ref('')
 
 const emit = defineEmits(['navigate'])
 const store = useLicenceEditStore()
-const isEditMode = computed(() => !!store.licenceToEdit)
 
-onMounted(() => {
-  if (isEditMode.value) {
-    const l = store.licenceToEdit
-    personFirstName.value = l.firstName
-    personName.value = l.lastName
-    sportChoix.value = l.sportName
-    dateStart.value = l.startDate
-    dateEnd.value = l.endDate
-  }
+const props = defineProps({
+  isEditMode: {
+    type: Boolean,
+    default: false,
+  },
 })
+
+watch(
+  () => props.isEditMode,
+  (isEdit) => {
+    if (isEdit) {
+      const l = store.licenceToEdit
+      personFirstName.value = l.firstName
+      personName.value = l.lastName
+      sportChoix.value = l.sportName
+      dateStart.value = l.startDate
+      dateEnd.value = l.endDate
+    }
+  },
+  { immediate: true },
+)
 
 const isError = ref(false)
 const isCreat = ref(false)
@@ -81,8 +91,8 @@ const error = ref('')
 const { t } = useI18n()
 
 const handleSubmit = async () => {
-  if (checkDataNewLicence(personFirstName, personName, sportChoix, dateStart, dateEnd, error)) {
-    if (isEditMode.value) {
+  if (checkDataNewLicence(personFirstName, personName, sportChoix, dateStart, dateEnd, error, t)) {
+    if (props.isEditMode) {
       await putLicence(
         store.licenceToEdit.idPerson,
         store.licenceToEdit.idSport,
@@ -105,7 +115,7 @@ const handleSubmit = async () => {
       setTimeout(() => {
         isCreat.value = false
       }, 10000)
-      if (isEditMode.value) {
+      if (props.isEditMode) {
         store.clearLicence()
         emit('navigate', 'home')
       }

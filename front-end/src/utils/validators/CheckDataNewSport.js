@@ -1,8 +1,4 @@
-import { useI18n } from 'vue-i18n'
-
-export const checkAllDataNewSport = (sportName, indoor, outdoor, selectedWeather, error) => {
-
-  const { t } = useI18n()
+export const checkAllDataNewSport = (sportName, indoor, outdoor, selectedWeather, error, t) => {
 
   if (sportName.value.trim() === '' || sportName.value.length >= 30) {
     error.value = t('sport.error.name')

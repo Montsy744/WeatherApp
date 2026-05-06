@@ -50,7 +50,7 @@ const isCreat = ref(false)
 const {t} = useI18n()
 
 const handleSubmit = async () => {
-  if (!checkAllDataNewSport(sportName, indoor, outdoor, selectedWeather, error)) {
+  if (!checkAllDataNewSport(sportName, indoor, outdoor, selectedWeather, error, t)) {
     isError.value = true
     setTimeout(() => {
       isError.value = false

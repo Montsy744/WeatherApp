@@ -1,13 +1,16 @@
-import { useI18n } from 'vue-i18n'
+export const checkDataNewLicence = (
+  personFirstName,
+  personName,
+  sportChoix,
+  dateStart,
+  dateEnd,
+  error,
+  t,
+) => {
 
-
-
-export const checkDataNewLicence = (personFirstName, personName, sportChoix, dateStart, dateEnd, error) => {
-  const { t } = useI18n()
-
-  if(personFirstName.value.trim() === '' || personFirstName.value.trim().length === 30) {
+  if (personFirstName.value.trim() === '' || personFirstName.value.trim().length === 30) {
     error.value = t('licence.error.firstname')
-    return false;
+    return false
   }
   if (personName.value.trim() === '' || personName.value.trim().length === 30) {
     error.value = t('licence.error.name')
@@ -21,15 +24,15 @@ export const checkDataNewLicence = (personFirstName, personName, sportChoix, dat
 
   if (!dateStart.value) {
     error.value = t('licence.error.date.start')
-    return false;
+    return false
   }
   if (!dateEnd.value) {
     error.value = t('licence.error.date.end')
-    return false;
+    return false
   }
   if (new Date(dateStart.value) >= new Date(dateEnd.value)) {
     error.value = t('licence.error.date.order')
-    return false;
+    return false
   }
   return true
 }
