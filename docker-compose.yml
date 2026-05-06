@@ -1,0 +1,52 @@
+services:
+  db:
+    image: "registry.gitlab.tools.nextoo.fr/nextoo-academy-former/training-course-correction/weather-project/weather-bdd-docker:1.0.0"
+    container_name: WeatherBDD
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - nextoo-academy
+
+  backend:
+    image: "weather_sport_api:latest"
+    container_name: weather_sport_api
+    build:
+      context: ./back-end
+    working_dir: /weather_sport/backend
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://WeatherBDD:5432/postgres
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - nextoo-academy
+
+  frontend:
+    image: "weather_sport:latest"
+    container_name: weather_sport
+    build:
+      context: ./front-end
+    working_dir: /weather_sport/frontend
+    environment:
+      - VITE_API_URL=http://weather_sport_api:8080
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - nextoo-academy
+
+networks:
+  nextoo-academy:
+    external: true
+
+volumes:
+  db_data:
