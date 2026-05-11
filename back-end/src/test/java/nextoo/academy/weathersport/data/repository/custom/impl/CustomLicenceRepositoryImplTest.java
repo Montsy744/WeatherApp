@@ -52,7 +52,6 @@ class CustomLicenceRepositoryImplTest {
         when(query.distinct(true)).thenReturn(query);
         when(entityManager.createQuery(query)).thenReturn(typedQuery);
         when(typedQuery.getResultList()).thenReturn(List.of(LICENSEE));
-        doReturn(sportJoin).when(root).join("sport", JoinType.INNER);
     }
 
     private Predicate mockBetweenPredicate() {
