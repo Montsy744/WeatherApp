@@ -123,6 +123,7 @@ class CustomLicenceRepositoryImplTest {
     @Test
     void findAllByCriteria_shouldFilterBySportName_whenSportNameIsPresent() {
         Path<String> namePath = mock();
+        doReturn(sportJoin).when(root).join("sport", JoinType.INNER);
         doReturn(namePath).when(sportJoin).get("name");
 
         final LicenceCriteriaWrapper wrapper = baseWrapper(
@@ -137,6 +138,7 @@ class CustomLicenceRepositoryImplTest {
 
     @Test
     void findAllByCriteria_shouldFilterByIndoor_whenIndoorIsPresent() {
+        doReturn(sportJoin).when(root).join("sport", JoinType.INNER);
         Path<Boolean> indoorPath = mock();
         doReturn(indoorPath).when(sportJoin).get("indoor");
 
@@ -153,6 +155,7 @@ class CustomLicenceRepositoryImplTest {
     @Test
     void findAllByCriteria_shouldFilterByOutdoor_whenOutdoorIsPresent() {
         Path<Boolean> outdoorPath = mock();
+        doReturn(sportJoin).when(root).join("sport", JoinType.INNER);
         doReturn(outdoorPath).when(sportJoin).get("outdoor");
 
         final LicenceCriteriaWrapper wrapper = baseWrapper(
@@ -167,6 +170,8 @@ class CustomLicenceRepositoryImplTest {
 
     @Test
     void findAllByCriteria_shouldFilterByWeatherType_whenWeatherTypeListIsPresent() {
+
+        doReturn(sportJoin).when(root).join("sport", JoinType.INNER);
         final List<WeatherType> weatherTypes = List.of(WeatherType.SUN, WeatherType.RAIN);
         mockWeatherTypePredicate(weatherTypes);
 
