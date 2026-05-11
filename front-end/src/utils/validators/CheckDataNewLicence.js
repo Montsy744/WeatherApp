@@ -5,7 +5,7 @@ export const checkDataNewLicence = (
   dateStart,
   dateEnd,
   error,
-  t,
+  t
 ) => {
 
   if (personFirstName.value.trim() === '' || personFirstName.value.trim().length === 30) {

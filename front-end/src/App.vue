@@ -9,11 +9,8 @@
     <div id="sport" v-show="currentPage === 'sport'">
       <SportForm />
     </div>
-    <div id="licence" v-if="currentPage === 'licence'">
-      <LicenceForm @navigate="currentPage = $event" />
-    </div>
-    <div id="licence" v-if="currentPage === 'editLicence'">
-      <LicenceForm @navigate="currentPage = $event" :isEditMode="true" />
+    <div id="licence" v-if="currentPage === 'licence' || currentPage === 'editLicence'">
+      <LicenceForm @navigate="currentPage = $event" :isEditMode="currentPage === 'editLicence'" />
     </div>
   </main>
 </template>

@@ -1,0 +1,14 @@
+stages:
+  - build
+
+build:
+  stage: build
+  image: maven:3.9-eclipse-temurin-21-alpine
+  script:
+    - mvn clean package
+  artifacts:
+    paths:
+      - target/*.jar
+  cache:
+    paths:
+      - .m2/
