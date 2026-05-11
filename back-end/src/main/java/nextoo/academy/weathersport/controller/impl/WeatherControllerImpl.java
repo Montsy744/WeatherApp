@@ -10,7 +10,6 @@ import nextoo.academy.weathersport.service.api.weather.WeatherService;
 import nextoo.academy.weathersport.controller.WeatherController;
 import nextoo.academy.weathersport.dto.response.api.weather.CityWeatherResponse;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Optional;
@@ -24,7 +23,7 @@ public class WeatherControllerImpl implements WeatherController {
     private final HumidityService humidityServiceImpl;
     private final HotDayService hotDayService;
 
-    public ResponseEntity<CityWeatherResponse> getByCityName(@PathVariable final String cityName) {
+    public ResponseEntity<CityWeatherResponse> getByCityName(final String cityName) {
         return ResponseEntity.of(Optional.ofNullable(weatherServiceImpl.getWeatherResponse(cityName)));
     }
 

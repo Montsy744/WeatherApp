@@ -7,7 +7,6 @@ import nextoo.academy.weathersport.dto.request.LicenceRequest;
 import nextoo.academy.weathersport.dto.response.database.LicenseResponse;
 import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.service.database.LicenceService;
-import nextoo.academy.weathersport.service.database.impl.LicenceServiceImpl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 

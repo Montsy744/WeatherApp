@@ -25,10 +25,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -79,7 +76,7 @@ public class SportServiceImpl implements SportService {
     public WeatherType getWeatherType(final String weather) {
         try  {
             return WeatherType.valueOf(weather.toUpperCase());
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException _) {
             throw new FalseArgumentException(ConstantUtils.ERROR_WEATHER_ARGUMENT_GIVEN_IS_FALSE);
         }
     }
@@ -155,6 +152,7 @@ public class SportServiceImpl implements SportService {
         return cityWeatherApiResponse
                 .days()
                 .stream()
+                .filter(Objects::nonNull)
                 .filter(day -> day.date().equals(date))
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException(String.format("La date %s n'a pas été trouvé dans nos serveurs. Utilisez le format : jj.mm.yyyy", date)));

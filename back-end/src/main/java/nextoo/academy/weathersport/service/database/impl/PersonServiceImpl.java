@@ -8,8 +8,6 @@ import nextoo.academy.weathersport.repository.PersonRepository;
 import nextoo.academy.weathersport.service.database.PersonService;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class PersonServiceImpl implements PersonService {

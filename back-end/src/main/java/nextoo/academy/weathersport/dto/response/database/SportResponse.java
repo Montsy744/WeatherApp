@@ -16,10 +16,21 @@ public record SportResponse(
         List<WeatherType> preferences
 ) {
     public static SportResponse from(final SportEntity sportEntity) {
+        InOutdoorType type;
+        if (sportEntity.isIndoor()) {
+            if (sportEntity.isOutdoor()) {
+                type = InOutdoorType.EVERYWHERE;
+            } else  {
+                type = InOutdoorType.INDOOR;
+            }
+        } else {
+            type = InOutdoorType.OUTDOOR;
+        }
+
         return SportResponse.builder()
                 .id(sportEntity.getId())
                 .name(sportEntity.getName())
-                .where(sportEntity.isIndoor()? (sportEntity.isOutdoor()? InOutdoorType.EVERYWHERE : InOutdoorType.INDOOR): InOutdoorType.OUTDOOR )
+                .where(type)
                 .preferences(sportEntity.getPreferences().stream().map(PreferenceEntity::getWeatherType).toList())
                 .build();
     }

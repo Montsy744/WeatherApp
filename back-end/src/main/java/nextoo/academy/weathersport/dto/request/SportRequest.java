@@ -3,7 +3,6 @@ package nextoo.academy.weathersport.dto.request;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import jdk.jfr.BooleanFlag;
 import nextoo.academy.weathersport.enumeration.WeatherType;
 
 import java.util.List;

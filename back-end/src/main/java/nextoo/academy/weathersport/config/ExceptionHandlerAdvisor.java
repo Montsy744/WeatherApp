@@ -23,23 +23,12 @@ public class ExceptionHandlerAdvisor {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    @ExceptionHandler({CallApiFailException.class})
-    public ResponseEntity<Object> handleCallApiFailException(final Exception ex, final WebRequest request){
-        log.error(ex.getMessage(), ex);
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
-
     @ExceptionHandler({NotFoundException.class})
     public ResponseEntity<Object> handleNotFoundException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler({EmptyCityNameException.class})
-    public ResponseEntity<Object> handleCityNameDataException(final Exception ex, final WebRequest request){
-        log.error(ex.getMessage(), ex);
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<String> handleInvalidFormat(HttpMessageNotReadableException ex) {
@@ -54,17 +43,17 @@ public class ExceptionHandlerAdvisor {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
     }
 
-    @ExceptionHandler({ParsingFailException.class})
-    public ResponseEntity<Object> handleNotIntegerException(final Exception ex, final WebRequest request){
+    @ExceptionHandler({
+            ParsingFailException.class,
+            FalseArgumentException.class,
+            CallApiFailException.class,
+            EmptyCityNameException.class
+    })
+    public ResponseEntity<Object> handleBadRequestException(final Exception ex, final WebRequest request){
         log.error(ex.getMessage(), ex);
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler({FalseArgumentException.class})
-    public ResponseEntity<Object> handleFalseArgumentException(final Exception ex, final WebRequest request){
-        log.error(ex.getMessage(), ex);
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<String> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {

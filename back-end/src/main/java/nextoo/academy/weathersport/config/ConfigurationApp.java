@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ConfigurationApp {
 
-    @Bean( name = "Data" )
+    @Bean( name = "data" )
     public Data getData() {
         return Data.getInstance();
     }

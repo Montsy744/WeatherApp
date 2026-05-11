@@ -1,18 +1,14 @@
 package nextoo.academy.weathersport.repository.custom.impl;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import nextoo.academy.weathersport.entity.LicenseeEntity;
 import nextoo.academy.weathersport.entity.PreferenceEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
-import nextoo.academy.weathersport.exception.JoinFailException;
+import nextoo.academy.weathersport.enumeration.WeatherType;
 import nextoo.academy.weathersport.repository.custom.CustomLicenceRepository;
 import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
-import nextoo.academy.weathersport.utils.ConstantUtils;
-import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -30,43 +26,54 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         final CriteriaQuery<LicenseeEntity> query = cb.createQuery(LicenseeEntity.class);
         final Root<LicenseeEntity> root = query.from(LicenseeEntity.class);
         query.select(root);
-        Join<LicenseeEntity, SportEntity> sportJoin = null;
-
-        if(wrapper.sportName().isPresent() || wrapper.indoor().isPresent() || wrapper.outdoor().isPresent() || wrapper.weatherTypeList().isPresent()) {
-            sportJoin = root.join("sport", JoinType.INNER);
-            if (ObjectUtils.isEmpty(sportJoin)) {
-                throw new JoinFailException(ConstantUtils.ERROR_FAIL_JOIN_SPORT);
-            }
-        }
 
         final List<Predicate> predicates = new ArrayList<>();
 
-        if(wrapper.isActive().isPresent()) {
-            predicates.add(getActivePredicate(wrapper,cb,root));
-        }
-        if(wrapper.sportName().isPresent()) {
-            predicates.add(cb.equal(sportJoin.get("name"), wrapper.sportName().get()));
-        }
-        if(wrapper.indoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("indoor"), wrapper.indoor().get()));
-        }
-        if(wrapper.outdoor().isPresent()){
-            predicates.add(cb.equal(sportJoin.get("outdoor"), wrapper.outdoor().get()));
-        }
-        if (wrapper.weatherTypeList().isPresent()) {
-            final Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.INNER);
-            if (ObjectUtils.isEmpty(preferenceJoin)) {
-                throw new JoinFailException(ConstantUtils.ERROR_FAIL_JOIN_PREFERENCES);
-            }
-            predicates.add(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
-        }
+        wrapper.isActive().ifPresent(activeLicence -> predicates.add(getActivePredicate(cb, root, activeLicence)));
 
-        query.where(predicates.toArray(new Predicate[0])).distinct(true);
+        addSportPredicates(wrapper, cb, root, predicates);
+
+        query.where(predicates.toArray(Predicate[]::new)).distinct(true);
         return entityManager.createQuery(query).getResultList();
     }
 
-    public Predicate getActivePredicate(final LicenceCriteriaWrapper wrapper, final CriteriaBuilder cb, final Root<LicenseeEntity> root) {
-        if(wrapper.isActive().get()) {
+    private void addSportPredicates(final LicenceCriteriaWrapper wrapper,
+                                    final CriteriaBuilder cb,
+                                    final Root<LicenseeEntity> root,
+                                    final List<Predicate> predicates) {
+
+        if (wrapper.sportName().isEmpty() && wrapper.indoor().isEmpty()
+                && wrapper.outdoor().isEmpty() && wrapper.weatherTypeList().isEmpty()) {
+            return;
+        }
+
+        final Join<LicenseeEntity, SportEntity> sportJoin = root.join("sport", JoinType.INNER);
+
+        wrapper.sportName().ifPresent(name ->
+                predicates.add(cb.equal(sportJoin.get("name"), name))
+        );
+
+        wrapper.indoor().ifPresent(indoor ->
+                predicates.add(cb.equal(sportJoin.get("indoor"), indoor))
+        );
+
+        wrapper.outdoor().ifPresent(outdoor ->
+                predicates.add(cb.equal(sportJoin.get("outdoor"), outdoor))
+        );
+
+        wrapper.weatherTypeList().ifPresent(weatherList -> addWeatherTypePredicates(weatherList, sportJoin, predicates));
+    }
+
+    private void addWeatherTypePredicates(final List<WeatherType> weathers,
+                                          final Join<LicenseeEntity, SportEntity> sportJoin,
+                                          final List<Predicate> predicates) {
+
+        final Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.INNER);
+        predicates.add(preferenceJoin.get("weatherType").in(weathers));
+    }
+
+    public Predicate getActivePredicate(final CriteriaBuilder cb, final Root<LicenseeEntity> root, boolean isActive) {
+        if(isActive) {
             return cb.between(
                     cb.literal(LocalDate.now()),
                     root.get("startDateLicense"),
