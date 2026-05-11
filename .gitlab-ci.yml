@@ -5,6 +5,7 @@ back-end:
   stage: build
   image: maven:3.9-eclipse-temurin-21-alpine
   script:
+    - cd ./back-end
     - mvn clean package
   artifacts:
     paths:
