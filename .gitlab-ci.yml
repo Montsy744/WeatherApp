@@ -9,8 +9,8 @@ back-end:
     - mvn clean package
   artifacts:
     paths:
-      - target/*.jar
+      - ./back-end/target/*.jar
   cache:
     paths:
-      - .m2/
+      - ./back-end/m2/
 
