@@ -8,8 +8,11 @@ import lombok.extern.slf4j.Slf4j;
 import nextoo.academy.weathersport.entity.LicenseeEntity;
 import nextoo.academy.weathersport.entity.PreferenceEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
+import nextoo.academy.weathersport.exception.JoinFailException;
 import nextoo.academy.weathersport.repository.custom.CustomLicenceRepository;
 import nextoo.academy.weathersport.entity.model.criteria.LicenceCriteriaWrapper;
+import nextoo.academy.weathersport.utils.ConstantUtils;
+import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -31,6 +34,9 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
 
         if(wrapper.sportName().isPresent() || wrapper.indoor().isPresent() || wrapper.outdoor().isPresent() || wrapper.weatherTypeList().isPresent()) {
             sportJoin = root.join("sport", JoinType.INNER);
+            if (ObjectUtils.isEmpty(sportJoin)) {
+                throw new JoinFailException(ConstantUtils.ERROR_FAIL_JOIN_SPORT);
+            }
         }
 
         final List<Predicate> predicates = new ArrayList<>();
@@ -49,6 +55,9 @@ public class CustomLicenceRepositoryImpl implements CustomLicenceRepository {
         }
         if (wrapper.weatherTypeList().isPresent()) {
             final Join<SportEntity, PreferenceEntity> preferenceJoin = sportJoin.join("preferences", JoinType.INNER);
+            if (ObjectUtils.isEmpty(preferenceJoin)) {
+                throw new JoinFailException(ConstantUtils.ERROR_FAIL_JOIN_PREFERENCES);
+            }
             predicates.add(preferenceJoin.get("weatherType").in(wrapper.weatherTypeList().get()));
         }
 
