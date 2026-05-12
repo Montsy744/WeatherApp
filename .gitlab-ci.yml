@@ -1,16 +1,14 @@
 stages:
   - build
 
-back-end:
+build:
   stage: build
   image: maven:3.9-eclipse-temurin-25-alpine
   script:
     - cd ./back-end
-    - mvn clean package
+    - mvn clean test
+    - mvn package -DskipTests
   artifacts:
     paths:
       - ./back-end/target/*.jar
-  cache:
-    paths:
-      - ./back-end/m2/
-
+    expire_in: 1 week
