@@ -26,8 +26,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -44,6 +43,7 @@ class LicenceServiceImplTest {
     private SportEntity sport;
     private PersonEntity person;
     private LicenseeEntity licensee;
+    private LicenseResponse licenseResponse;
     private LicenceRequest request;
     private LicencePutRequest requestPut;
 
@@ -52,8 +52,15 @@ class LicenceServiceImplTest {
         sport = SportEntity.from("Football", true, false, new ArrayList<>());
         person = PersonEntity.from("Alice", "Dupont");
         licensee = LicenseeEntity.from(person, sport, LocalDate.now(), LocalDate.now().plusYears(1));
+        licenseResponse = LicenseResponse.from(licensee);
         request = new LicenceRequest("Alice", "Dupont", "Football", LocalDate.now(), LocalDate.now().plusYears(1));
         requestPut = new LicencePutRequest(LocalDate.now(), LocalDate.now().plusYears(1));
+    }
+
+    @Test
+    void findAll_shouldReturnAllLicence() {
+        when(repository.findAll()).thenReturn(List.of(licensee));
+        assertEquals(List.of(licenseResponse), service.findAll());
     }
 
     @Test

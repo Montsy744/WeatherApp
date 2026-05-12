@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -53,6 +54,7 @@ public class WeatherServiceImpl implements WeatherService {
         return cityWeatherApiResponse
                 .days()
                 .stream()
+                .filter(Objects::nonNull)
                 .map(DayInfoResponse::from)
                 .sorted(Comparator.comparing(DayInfoResponse::date))
                 .collect(Collectors.toMap(
@@ -67,6 +69,7 @@ public class WeatherServiceImpl implements WeatherService {
         return cityWeatherApiResponse
                 .days()
                 .stream()
+                .filter(Objects::nonNull)
                 .map(DayInfoResponse::from)
                 .sorted(Comparator.comparing(DayInfoResponse::date))
                 .limit(daysCount)
