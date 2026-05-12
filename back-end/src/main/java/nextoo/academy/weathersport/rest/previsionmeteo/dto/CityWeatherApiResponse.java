@@ -2,9 +2,10 @@ package nextoo.academy.weathersport.rest.previsionmeteo.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 public record CityWeatherApiResponse(
         @JsonProperty("city_info") CityInfoDTO cityInfo,
@@ -57,12 +58,8 @@ public record CityWeatherApiResponse(
     ) {}
 
     public List<FcstDayDTO> days() {
-        List<FcstDayDTO> days = new ArrayList<>();
-        days.add(fcstDay0);
-        days.add(fcstDay1);
-        days.add(fcstDay2);
-        days.add(fcstDay3);
-        days.add(fcstDay4);
-        return days;
+        return Stream.of(fcstDay0, fcstDay1, fcstDay2, fcstDay3, fcstDay4)
+                .filter(Objects::nonNull)
+                .toList();
     }
 }

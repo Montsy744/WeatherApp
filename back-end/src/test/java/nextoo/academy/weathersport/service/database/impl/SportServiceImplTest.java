@@ -8,7 +8,6 @@ import nextoo.academy.weathersport.dto.response.database.SportInfoHourResponse;
 import nextoo.academy.weathersport.dto.response.database.SportResponse;
 import nextoo.academy.weathersport.enumeration.InOutdoorType;
 import nextoo.academy.weathersport.enumeration.WeatherType;
-import nextoo.academy.weathersport.entity.PreferenceEntity;
 import nextoo.academy.weathersport.entity.SportEntity;
 import nextoo.academy.weathersport.repository.SportRepository;
 import nextoo.academy.weathersport.dto.request.SportRequest;
@@ -51,7 +50,6 @@ class SportServiceImplTest {
     private SportResponse rugbyResponse;
     private SportResponse basketResponse;
 
-    private PreferenceEntity preferenceEntity;
 
 
     @BeforeEach
@@ -67,7 +65,6 @@ class SportServiceImplTest {
         basketBasicResponse = SportBasicResponse.from(basket);
         rugbyResponse = SportResponse.from(rugby);
         basketResponse = SportResponse.from(basket);
-        preferenceEntity = PreferenceEntity.from(rugby, WeatherType.SUN);
     }
 
     @Test

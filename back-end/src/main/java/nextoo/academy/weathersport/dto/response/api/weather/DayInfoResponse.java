@@ -10,6 +10,7 @@ import java.time.LocalTime;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static nextoo.academy.weathersport.utils.ConstantUtils.HOUR_FORMATTER;
@@ -38,6 +39,7 @@ public record DayInfoResponse(
     private static Map<String, HourInfoDto> mapHours(final Map<String, CityWeatherApiResponse.HourlyDataDTO> hourlyData) {
         if (hourlyData == null) return Map.of();
         return hourlyData.entrySet().stream()
+                .filter(Objects::nonNull)
                 .sorted(Comparator.comparing(a -> LocalTime.parse(a.getKey(), HOUR_FORMATTER)))
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,

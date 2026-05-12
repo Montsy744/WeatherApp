@@ -52,6 +52,7 @@ public class RainyDaysServiceImpl implements RainyDaysService {
         return cityWeatherApiResponse.days()
                 .stream()
                 .map(DayInfoResponse::from)
+                .filter(Objects::nonNull)
                 .filter(this::containsRainyDay)
                 .sorted(Comparator.comparing(DayInfoResponse::date))
                 .collect(Collectors.toMap(
@@ -64,6 +65,7 @@ public class RainyDaysServiceImpl implements RainyDaysService {
 
     private boolean containsRainyDay(final DayInfoResponse dayInfo) {
         final Optional<HourInfoDto> rainyDay = dayInfo.hours().values().stream()
+                .filter(Objects::nonNull)
                 .filter(hourInfoDto -> hourInfoDto instanceof HourInfoDto rainy && rainy.precipitation() > 0.0 )
                 .findFirst();
         return rainyDay.isPresent();
